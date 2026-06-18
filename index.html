@@ -1,0 +1,1505 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>生活魔法師 — 以人為本的輔具及智慧科技輔具的認識</title>
+<style>
+  :root{
+    --ink:#2a241d;--paper:#f6efe2;--paper2:#efe5d2;
+    --amber:#e08a2c;--amber-deep:#c06d15;
+    --teal:#3f7d77;--teal-deep:#2c5b56;
+    --red:#b8472f;--line:#d8c9ad;--shadow:rgba(58,46,30,.18);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html{scroll-behavior:smooth;}
+  body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;
+    background:var(--ink);color:var(--ink);line-height:1.7;overflow-x:hidden;}
+  .deck{width:100%;}
+  .slide{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;justify-content:center;
+    padding:clamp(56px,11vw,80px) clamp(22px,6vw,80px) clamp(82px,16vw,96px);position:relative;
+    background:radial-gradient(circle at 12% 10%,rgba(255,255,255,.5),transparent 45%),var(--paper);
+    border-bottom:3px solid var(--ink);scroll-margin-top:0;}
+  .slide::before{content:"";position:absolute;inset:0;pointer-events:none;
+    background-image:radial-gradient(rgba(120,95,55,.05) 1px,transparent 1px);background-size:4px 4px;opacity:.6;}
+  .slide > *{position:relative;z-index:2;}
+  .pageno{position:absolute;top:clamp(14px,3vw,22px);right:clamp(16px,4vw,40px);
+    font-weight:800;font-size:.68rem;letter-spacing:.12em;color:var(--amber-deep);
+    border:2px solid var(--amber-deep);padding:3px 10px;border-radius:30px;transform:rotate(3deg);
+    background:rgba(255,255,255,.7);z-index:4;}
+  .eyebrow{display:inline-block;font-weight:800;font-size:.8rem;letter-spacing:.22em;
+    color:#fff;background:var(--teal-deep);padding:6px 16px;transform:rotate(-1.5deg);
+    box-shadow:3px 3px 0 var(--ink);margin-bottom:20px;align-self:flex-start;}
+  h1{font-size:clamp(2.1rem,8vw,4.4rem);font-weight:900;line-height:1.18;}
+  h2{font-size:clamp(1.55rem,5.6vw,2.8rem);font-weight:900;line-height:1.25;margin-bottom:.55em;}
+  h3{font-size:clamp(1.12rem,4.2vw,1.5rem);font-weight:800;}
+  p{font-size:clamp(1rem,3.6vw,1.18rem);}
+  .lead{font-size:clamp(1.05rem,3.9vw,1.32rem);max-width:44ch;}
+  .accent{color:var(--amber-deep);}.accent-t{color:var(--teal-deep);}.accent-r{color:var(--red);}
+
+  /* ===== 封面 重做 v4:明亮、有設計感 ===== */
+  .cover{align-items:stretch;justify-content:flex-start;text-align:left;overflow:hidden;padding:0;
+    background:var(--paper);border-bottom:3px solid var(--ink);}
+  .cover::before{opacity:.5;}
+  .cover-top{background:var(--teal-deep);color:#fff;padding:clamp(22px,6vw,34px) clamp(26px,7vw,52px) clamp(18px,5vw,26px);
+    border-bottom:4px solid var(--ink);position:relative;z-index:3;}
+  .cover-top .kicker{font-weight:800;letter-spacing:.22em;font-size:clamp(.74rem,3vw,.9rem);color:#ffe6c2;}
+  .cover-top .wand{font-size:clamp(2rem,9vw,3rem);position:absolute;right:clamp(20px,6vw,46px);top:50%;transform:translateY(-50%) rotate(-12deg);}
+  .cover-mid{flex:1;display:flex;flex-direction:column;justify-content:center;
+    padding:clamp(40px,11vw,72px) clamp(26px,7vw,52px);position:relative;z-index:3;}
+  .cover-mid .badge{display:inline-block;align-self:flex-start;background:var(--amber);color:var(--ink);
+    font-weight:800;font-size:clamp(.8rem,3.2vw,1rem);padding:7px 18px;border:3px solid var(--ink);
+    box-shadow:4px 4px 0 var(--ink);transform:rotate(-2deg);margin-bottom:24px;}
+  .cover-mid h1{font-size:clamp(3rem,15vw,6rem);font-weight:900;line-height:1.02;color:var(--ink);
+    letter-spacing:.02em;margin-bottom:6px;text-shadow:4px 4px 0 var(--amber);}
+  .cover-mid .underline{width:clamp(120px,40vw,230px);height:9px;background:var(--red);margin:14px 0 22px;
+    border:2px solid var(--ink);transform:skewX(-12deg);}
+  .cover-mid .sub{font-size:clamp(1.2rem,5vw,1.8rem);font-weight:800;color:var(--teal-deep);line-height:1.5;}
+  .cover-mid .sub em{color:var(--red);font-style:normal;background:rgba(224,138,44,.25);padding:0 4px;}
+  .cover-bot{background:var(--ink);color:var(--paper);padding:clamp(20px,6vw,30px) clamp(26px,7vw,52px);
+    border-top:4px solid var(--amber);display:flex;align-items:center;justify-content:space-between;gap:16px;
+    flex-wrap:wrap;position:relative;z-index:3;}
+  .cover-bot .meta{font-weight:700;font-size:clamp(.92rem,3.6vw,1.12rem);letter-spacing:.02em;}
+  .cover-bot .meta b{color:var(--amber);}
+  .cover-bot .start-btn{display:inline-flex;align-items:center;gap:8px;background:var(--amber);color:var(--ink);
+    font-weight:800;font-size:clamp(.95rem,3.6vw,1.08rem);padding:12px 26px;border-radius:40px;text-decoration:none;
+    border:3px solid var(--amber);box-shadow:0 4px 0 var(--amber-deep);transition:transform .15s,box-shadow .15s;white-space:nowrap;}
+  .cover-bot .start-btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--amber-deep);}
+  .cover .scroll-hint{color:var(--teal-deep);}
+
+  /* ===== 目錄頁 ===== */
+  .toc{background:var(--paper2);}
+  .toc-grid{display:flex;flex-direction:column;gap:11px;margin-top:6px;max-width:600px;}
+  .toc-item{display:flex;align-items:center;gap:16px;background:rgba(255,255,255,.6);
+    border:2px solid var(--ink);border-left:8px solid var(--amber);padding:15px 18px;
+    box-shadow:4px 4px 0 var(--shadow);text-decoration:none;color:var(--ink);
+    transition:transform .15s,box-shadow .15s;}
+  .toc-item:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--shadow);}
+  .toc-item .tn{font-size:1.5rem;font-weight:900;color:var(--amber-deep);flex:none;min-width:1.6em;text-align:center;}
+  .toc-item .tt{font-weight:800;font-size:clamp(1rem,3.8vw,1.18rem);}
+  .toc-item .ta{margin-left:auto;color:var(--teal-deep);font-weight:900;flex:none;}
+
+  /* 浮動目錄按鈕 */
+  .nav-fab{position:fixed;right:13px;bottom:14px;z-index:50;display:flex;flex-direction:column;gap:9px;}
+  .nav-fab a{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    font-size:1.2rem;font-weight:900;text-decoration:none;border:2px solid var(--ink);
+    box-shadow:0 2px 0 rgba(0,0,0,.3);transition:transform .12s;opacity:.94;}
+  .nav-fab a:active{transform:translateY(2px);}
+  .nav-fab .menu{background:var(--amber);color:var(--ink);}
+  .nav-fab .top{background:var(--teal);color:#fff;}
+
+  .info-grid{display:flex;flex-direction:column;gap:13px;max-width:560px;}
+  .info-row{display:flex;align-items:flex-start;gap:15px;background:rgba(255,255,255,.55);
+    border:2px solid var(--line);border-left:7px solid var(--amber);padding:15px 17px;box-shadow:4px 4px 0 var(--shadow);}
+  .info-row .ic{font-size:1.4rem;flex:none;}
+  .info-row b{display:block;font-size:.76rem;letter-spacing:.14em;color:var(--teal-deep);margin-bottom:3px;}
+  .info-row span{font-size:clamp(.98rem,3.6vw,1.14rem);font-weight:700;}
+
+  .units{display:flex;flex-direction:column;gap:16px;margin-top:8px;}
+  .unit{background:rgba(255,255,255,.6);border:2px solid var(--ink);padding:18px 18px 18px 20px;
+    box-shadow:6px 6px 0 var(--ink);display:flex;gap:18px;align-items:flex-start;}
+  .unit .num{font-size:clamp(1.9rem,8vw,3rem);font-weight:900;color:var(--amber);line-height:.9;flex:none;text-shadow:2px 2px 0 var(--ink);}
+  .unit .body h3{margin-bottom:5px;}
+  .unit .body p{font-size:clamp(.9rem,3.2vw,1.03rem);color:#5c5040;}
+
+  .duo{display:flex;flex-direction:column;gap:16px;margin-top:6px;}
+  .card{background:rgba(255,255,255,.62);border:2px solid var(--line);padding:20px;box-shadow:5px 5px 0 var(--shadow);}
+  .card.t{border-top:7px solid var(--teal);}.card.a{border-top:7px solid var(--amber);}
+  .card h3{margin-bottom:7px;}
+  .chip-row{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px;}
+  .chip{background:var(--paper2);border:2px solid var(--ink);padding:5px 12px;font-weight:700;font-size:.88rem;border-radius:30px;}
+
+  /* 生活應用表格卡 */
+  .life-intro{max-width:46ch;margin-bottom:20px;}
+  .life-list{display:flex;flex-direction:column;gap:14px;margin-top:4px;}
+  .life{background:rgba(255,255,255,.62);border:2px solid var(--ink);box-shadow:5px 5px 0 var(--ink);overflow:hidden;}
+  .life .lh{display:flex;align-items:center;gap:13px;background:var(--paper2);padding:13px 17px;border-bottom:2px solid var(--ink);}
+  .life .lh .e{font-size:1.6rem;flex:none;}
+  .life .lh b{font-size:clamp(1.05rem,4vw,1.28rem);}
+  .life .lb{padding:15px 17px;display:flex;flex-direction:column;gap:12px;}
+  .life .seg{display:flex;gap:11px;align-items:flex-start;}
+  .life .seg .lbl{flex:none;font-size:.72rem;font-weight:800;letter-spacing:.06em;color:#fff;padding:4px 9px;border-radius:5px;min-width:62px;text-align:center;line-height:1.3;}
+  .life .seg.u .lbl{background:var(--teal-deep);}
+  .life .seg.e .lbl{background:var(--amber-deep);}
+  .life .seg p{font-size:clamp(.92rem,3.4vw,1.04rem);color:#473f33;}
+
+  .spec{background:rgba(255,255,255,.65);border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:22px;margin-top:6px;}
+  .spec .head{display:flex;align-items:center;gap:14px;margin-bottom:16px;border-bottom:2px dashed var(--line);padding-bottom:14px;}
+  .spec .head .e{font-size:2.2rem;flex:none;}
+  .spec .head h3{line-height:1.2;}
+  .spec .head .tag{font-size:.74rem;font-weight:800;letter-spacing:.1em;color:#fff;background:var(--teal-deep);padding:3px 9px;border-radius:20px;display:inline-block;margin-top:4px;}
+  .spec dl{display:grid;grid-template-columns:auto 1fr;gap:10px 14px;}
+  .spec dt{font-weight:800;font-size:.84rem;color:var(--amber-deep);white-space:nowrap;padding-top:2px;}
+  .spec dd{font-size:clamp(.92rem,3.3vw,1.04rem);}
+  .spec dd .good{color:var(--teal-deep);font-weight:700;}
+  .spec dd .bad{color:var(--red);font-weight:700;}
+
+  .subsidy{background:rgba(224,138,44,.12);border:2px solid var(--amber-deep);border-radius:8px;padding:20px 22px;margin-top:6px;max-width:620px;}
+  .subsidy .big{font-size:clamp(1.8rem,7vw,2.8rem);font-weight:900;color:var(--amber-deep);line-height:1.1;}
+  .subsidy ul{list-style:none;margin-top:14px;display:flex;flex-direction:column;gap:10px;}
+  .subsidy li{display:flex;gap:10px;font-size:clamp(.94rem,3.4vw,1.08rem);}
+  .subsidy li::before{content:"▶";color:var(--amber-deep);flex:none;font-size:.8rem;padding-top:5px;}
+
+  .warn{background:rgba(184,71,47,.08);border:2px dashed var(--red);border-radius:8px;padding:20px 22px;margin-top:6px;max-width:620px;}
+  .warn ul{list-style:none;display:flex;flex-direction:column;gap:12px;}
+  .warn li{display:flex;gap:11px;font-size:clamp(.94rem,3.4vw,1.08rem);}
+  .warn li .n{flex:none;font-weight:900;color:var(--red);}
+
+  .vendor{display:flex;flex-direction:column;gap:14px;margin-top:6px;max-width:640px;}
+  .vendor .row{background:rgba(255,255,255,.6);border:2px solid var(--line);border-left:7px solid var(--teal);padding:15px 18px;box-shadow:4px 4px 0 var(--shadow);}
+  .vendor .row b{font-size:clamp(1rem,3.7vw,1.15rem);}
+  .vendor .row span{display:block;color:#5c5040;font-size:.92rem;margin-top:3px;}
+
+  .pillars{display:flex;flex-direction:column;gap:14px;margin-top:6px;}
+  .pillar{background:rgba(63,125,119,.1);border:2px dashed var(--teal-deep);padding:17px 19px;border-radius:6px;}
+  .pillar b{color:var(--teal-deep);font-size:1.08rem;}
+
+  .note{font-size:.82rem;color:#7a6e5a;margin-top:18px;max-width:60ch;line-height:1.6;border-top:1px solid var(--line);padding-top:12px;}
+
+  /* 迷思卡 */
+  .myth-list{display:flex;flex-direction:column;gap:15px;margin-top:6px;}
+  .myth{background:rgba(255,255,255,.62);border:2px solid var(--ink);box-shadow:5px 5px 0 var(--ink);padding:17px 19px;}
+  .myth .m-x{display:inline-block;background:var(--red);color:#fff;font-weight:800;font-size:.78rem;padding:3px 11px;border-radius:5px;margin-bottom:8px;}
+  .myth .m-q{font-size:clamp(1rem,3.8vw,1.15rem);font-weight:800;color:#473f33;margin-bottom:13px;}
+  .myth .m-o{display:inline-block;background:var(--teal-deep);color:#fff;font-weight:800;font-size:.78rem;padding:3px 11px;border-radius:5px;margin-bottom:8px;}
+  .myth .m-a{font-size:clamp(.94rem,3.5vw,1.07rem);color:#473f33;}
+  .myth .m-a-pre{display:none;}
+
+  /* 破冰卡 */
+  .ice-q{background:rgba(255,255,255,.62);border:2px solid var(--ink);box-shadow:5px 5px 0 var(--ink);
+    padding:20px;margin-top:6px;display:flex;gap:16px;align-items:flex-start;}
+  .ice-q .qn{font-size:clamp(1.8rem,8vw,2.6rem);flex:none;}
+  .ice-q .qb h3{margin-bottom:6px;}
+  .ice-q .qb p{font-size:clamp(.95rem,3.5vw,1.08rem);color:#5c5040;}
+  .ice-poll{display:flex;flex-direction:column;gap:12px;margin-top:8px;}
+  .ice-opt{background:rgba(255,255,255,.6);border:2px solid var(--ink);padding:14px 18px;
+    font-weight:700;font-size:clamp(1rem,3.8vw,1.15rem);box-shadow:4px 4px 0 var(--shadow);
+    cursor:pointer;display:flex;align-items:center;gap:13px;transition:transform .12s,background .2s;}
+  .ice-opt:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--shadow);}
+  .ice-opt.picked{background:var(--amber);}
+  .ice-opt .dot{width:24px;height:24px;border-radius:50%;border:2px solid var(--ink);flex:none;background:#fff;}
+  .ice-opt.picked .dot{background:var(--ink);}
+
+  /* Gemini步驟 */
+  .gem-hero{background:var(--teal-deep);color:#fff;border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink);
+    padding:22px;margin-top:6px;text-align:center;}
+  .gem-hero .e{font-size:clamp(2.4rem,10vw,3.4rem);display:block;margin-bottom:8px;}
+  .gem-hero h3{color:#fff;font-size:clamp(1.3rem,5vw,1.7rem);margin-bottom:8px;}
+  .gem-hero p{color:#e8dcc6;font-size:clamp(.96rem,3.6vw,1.1rem);}
+  .gem-steps{display:flex;flex-direction:column;gap:13px;margin-top:16px;}
+  .gem-step{display:flex;gap:15px;align-items:flex-start;background:rgba(255,255,255,.6);
+    border:2px solid var(--line);border-left:7px solid var(--teal);padding:14px 17px;box-shadow:4px 4px 0 var(--shadow);}
+  .gem-step .sn{width:30px;height:30px;border-radius:50%;background:var(--teal-deep);color:#fff;
+    font-weight:900;display:flex;align-items:center;justify-content:center;flex:none;font-size:1rem;}
+  .gem-step .sb b{font-size:clamp(1rem,3.7vw,1.14rem);}
+  .gem-step .sb span{display:block;color:#5c5040;font-size:.92rem;margin-top:2px;}
+  .gem-try{background:rgba(224,138,44,.14);border:2px dashed var(--amber-deep);border-radius:8px;
+    padding:16px 18px;margin-top:16px;}
+  .gem-try b{color:var(--amber-deep);}
+  .gem-try .ex{display:block;background:#fff;border:2px solid var(--ink);padding:10px 14px;margin-top:10px;
+    font-weight:700;border-radius:6px;font-size:clamp(.92rem,3.4vw,1.04rem);}
+
+  /* 失智專章 */
+  .dem-hero{background:#6b4a7a;color:#fff;border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink);
+    padding:20px 22px;margin-top:6px;}
+  .dem-hero .e{font-size:2rem;}
+  .dem-hero h3{color:#fff;margin:6px 0 8px;}
+  .dem-hero p{color:#ecdcf2;font-size:clamp(.96rem,3.6vw,1.1rem);}
+  .dem-stage{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;}
+  .dem-stage span{background:rgba(255,255,255,.18);border:1.5px solid rgba(255,255,255,.5);color:#fff;
+    font-weight:700;font-size:.82rem;padding:4px 11px;border-radius:30px;}
+  .dem-tech{display:flex;flex-direction:column;gap:13px;margin-top:6px;}
+  .dem-card{background:rgba(255,255,255,.62);border:2px solid var(--ink);box-shadow:5px 5px 0 var(--ink);padding:17px 19px;}
+  .dem-card .dh{display:flex;align-items:center;gap:13px;margin-bottom:10px;}
+  .dem-card .dh .e{font-size:1.7rem;flex:none;}
+  .dem-card .dh b{font-size:clamp(1.05rem,4vw,1.24rem);}
+  .dem-card .dr{display:flex;gap:10px;align-items:flex-start;margin-top:7px;}
+  .dem-card .dr .k{flex:none;font-size:.72rem;font-weight:800;color:#fff;padding:3px 9px;border-radius:5px;min-width:50px;text-align:center;line-height:1.3;}
+  .dem-card .dr.help .k{background:var(--teal-deep);}
+  .dem-card .dr.note .k{background:var(--amber-deep);}
+  .dem-card .dr p{font-size:clamp(.92rem,3.4vw,1.04rem);color:#473f33;}
+
+  /* 失智三階段速查表 */
+  .stage-list{display:flex;flex-direction:column;gap:16px;margin-top:6px;}
+  .stage-card{border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink);overflow:hidden;background:rgba(255,255,255,.62);}
+  .stage-card .sh{padding:13px 17px;color:#fff;display:flex;align-items:center;gap:12px;border-bottom:2px solid var(--ink);}
+  .stage-card .sh .lv{font-size:1.7rem;font-weight:900;line-height:1;flex:none;}
+  .stage-card .sh .st b{font-size:clamp(1.05rem,4vw,1.25rem);display:block;}
+  .stage-card .sh .st span{font-size:.82rem;opacity:.92;}
+  .stage-card.s1 .sh{background:#7a9a6b;}
+  .stage-card.s2 .sh{background:#c08a3e;}
+  .stage-card.s3 .sh{background:#9a5a52;}
+  .stage-card .sb{padding:14px 17px;display:flex;flex-direction:column;gap:11px;}
+  .stage-card .seg{display:flex;gap:10px;align-items:flex-start;}
+  .stage-card .seg .k{flex:none;font-size:.72rem;font-weight:800;color:#fff;padding:3px 9px;border-radius:5px;min-width:54px;text-align:center;line-height:1.35;background:#6b5d48;}
+  .stage-card .seg .k.t{background:#3a6ea5;}
+  .stage-card .seg p{font-size:clamp(.91rem,3.4vw,1.03rem);color:#473f33;}
+
+  /* 特殊族群輔具 */
+  .grp-hero{border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:20px 22px;margin-top:6px;color:#fff;}
+  .grp-hero .e{font-size:2rem;}
+  .grp-hero h3{color:#fff;margin:6px 0 6px;}
+  .grp-hero p{font-size:clamp(.96rem,3.6vw,1.1rem);opacity:.95;}
+  .grp-block{margin-top:14px;}
+  .grp-block .bt{display:flex;align-items:center;gap:9px;font-weight:800;font-size:.78rem;letter-spacing:.06em;
+    color:#fff;padding:5px 12px;border-radius:5px;margin-bottom:9px;display:inline-flex;}
+  .grp-block.basic .bt{background:var(--teal-deep);}
+  .grp-block.tech .bt{background:#3a6ea5;}
+  .grp-items{display:flex;flex-direction:column;gap:9px;}
+  .grp-item{background:rgba(255,255,255,.6);border:2px solid var(--line);padding:12px 15px;box-shadow:3px 3px 0 var(--shadow);}
+  .grp-item b{font-size:clamp(.98rem,3.6vw,1.12rem);}
+  .grp-item span{display:block;color:#5c5040;font-size:.9rem;margin-top:2px;}
+  .grp-item .brand{display:inline-block;background:var(--paper2);border:1.5px solid var(--ink);
+    font-size:.76rem;font-weight:700;padding:2px 8px;border-radius:20px;margin-top:7px;margin-right:5px;}
+  .grp-note{background:rgba(58,110,165,.1);border:2px dashed #3a6ea5;border-radius:8px;padding:14px 17px;margin-top:14px;}
+  .grp-note b{color:#2c557f;}
+  .grp-note p{font-size:clamp(.9rem,3.4vw,1.02rem);color:#473f33;}
+
+  /* 趨勢頁 */
+  .trend{display:flex;flex-direction:column;gap:13px;margin-top:6px;}
+  .trend-row{display:flex;gap:15px;align-items:flex-start;background:rgba(255,255,255,.6);
+    border:2px solid var(--ink);border-left:7px solid #3a6ea5;padding:15px 18px;box-shadow:4px 4px 0 var(--shadow);}
+  .trend-row .e{font-size:1.7rem;flex:none;}
+  .trend-row b{font-size:clamp(1rem,3.7vw,1.16rem);}
+  .trend-row span{display:block;color:#5c5040;font-size:.92rem;margin-top:3px;}
+
+  /* LLM vs Agent 比較 */
+  .vs-wrap{display:flex;flex-direction:column;gap:14px;margin-top:6px;}
+  .vs-card{border:2px solid var(--ink);box-shadow:5px 5px 0 var(--ink);background:rgba(255,255,255,.62);overflow:hidden;}
+  .vs-card .vh{padding:13px 17px;color:#fff;display:flex;align-items:center;gap:12px;}
+  .vs-card.llm .vh{background:#3a6ea5;}
+  .vs-card.agent .vh{background:#7a4a8a;}
+  .vs-card .vh .e{font-size:1.7rem;flex:none;}
+  .vs-card .vh b{font-size:clamp(1.1rem,4.2vw,1.35rem);display:block;}
+  .vs-card .vh span{font-size:.82rem;opacity:.92;}
+  .vs-card .vb{padding:14px 17px;}
+  .vs-card .vb p{font-size:clamp(.95rem,3.5vw,1.08rem);color:#473f33;margin-bottom:8px;}
+  .vs-card .vb .ex2{background:var(--paper2);border:1.5px solid var(--ink);border-radius:6px;padding:9px 13px;font-size:.92rem;font-weight:600;}
+
+  /* 工具應用卡 */
+  .tool-card{background:rgba(255,255,255,.62);border:2px solid var(--ink);box-shadow:5px 5px 0 var(--ink);padding:16px 18px;}
+  .tool-card .th{display:flex;align-items:center;gap:11px;margin-bottom:9px;}
+  .tool-card .th .e{font-size:1.5rem;flex:none;}
+  .tool-card .th b{font-size:clamp(1.05rem,4vw,1.22rem);}
+  .tool-card .th .tg{font-size:.72rem;font-weight:700;color:#fff;background:#3a6ea5;padding:2px 9px;border-radius:20px;margin-left:auto;}
+  .tool-card p{font-size:clamp(.92rem,3.4vw,1.04rem);color:#473f33;}
+
+  /* ===== 結尾 重做 ===== */
+  .closing{background:var(--ink);color:var(--paper);text-align:center;align-items:center;justify-content:center;border-bottom:none;}
+  .closing::before{opacity:.14;}
+  .closing-frame{border:4px solid var(--teal);padding:clamp(38px,10vw,68px) clamp(28px,7vw,56px);max-width:620px;width:100%;position:relative;
+    background:radial-gradient(circle at 50% 100%,rgba(63,125,119,.18),transparent 60%);}
+  .closing-frame::after{content:"";position:absolute;inset:9px;border:1.5px solid rgba(63,125,119,.5);pointer-events:none;}
+  .closing .wand{font-size:clamp(2.4rem,11vw,4rem);display:block;margin-bottom:14px;}
+  .closing .quote{font-size:clamp(1.5rem,6.5vw,2.6rem);font-weight:900;line-height:1.45;}
+  .closing .quote em{color:var(--amber);font-style:normal;}
+  .closing .sign{margin-top:30px;color:#e0d3bb;font-weight:700;font-size:clamp(1rem,3.8vw,1.18rem);letter-spacing:.04em;}
+  .closing .sign small{display:block;color:#b6a98f;font-weight:600;font-size:.85rem;margin-top:4px;letter-spacing:.1em;}
+  .closing .back{margin-top:28px;display:inline-flex;align-items:center;gap:8px;background:transparent;color:var(--teal);
+    border:2px solid var(--teal);font-weight:800;padding:11px 24px;border-radius:40px;text-decoration:none;}
+  .closing .back:active{background:rgba(63,125,119,.15);}
+
+  .scroll-hint{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);
+    font-size:.74rem;letter-spacing:.18em;color:var(--amber);font-weight:700;animation:bob 1.8s ease-in-out infinite;}
+  @keyframes bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,7px)}}
+
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease;}
+  .reveal.in{opacity:1;transform:none;}
+  .reveal.d1{transition-delay:.06s}.reveal.d2{transition-delay:.14s}.reveal.d3{transition-delay:.22s}
+  .reveal.d4{transition-delay:.3s}.reveal.d5{transition-delay:.38s}
+  .progress{position:fixed;top:0;left:0;height:5px;background:var(--amber);width:0;z-index:99;box-shadow:0 0 0 1px var(--amber-deep);}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none;}.scroll-hint{animation:none;}}
+
+  /* ========== 響應式觀看體驗 ========== */
+
+  /* —— 手機 / 直式(預設 < 768px):滿版直式捲動,9:16 友善 —— */
+  @media (max-width:767px){
+    .slide{
+      min-height:100vh;min-height:100dvh;
+      padding:clamp(54px,13vw,76px) clamp(20px,6vw,40px) clamp(78px,18vw,92px);
+    }
+    /* 桌面才出現的左右翻頁提示在手機隱藏 */
+    .deck-hint{display:none !important;}
+  }
+
+  /* —— 平板/電腦(≥ 768px):每張呈現為置中的 16:9 投影片卡片 —— */
+  @media (min-width:768px){
+    html{background:#1c1813;}
+    body{background:#1c1813;}
+    .deck{
+      width:100%;
+      scroll-snap-type:y mandatory;
+    }
+    .slide{
+      /* 16:9 舞台:取視窗可容納的最大 16:9 尺寸,置中,留邊 */
+      width:min(94vw, calc((100dvh - 56px) * 16 / 9));
+      height:min(calc(100dvh - 56px), calc(94vw * 9 / 16));
+      min-height:min(calc(100dvh - 56px), calc(94vw * 9 / 16));
+      max-height:none;
+      margin:28px auto;
+      border:none;
+      border-radius:18px;
+      box-shadow:0 24px 60px rgba(0,0,0,.5), 0 0 0 1px rgba(0,0,0,.3);
+      overflow:hidden;
+      scroll-snap-align:center;
+      /* 內容置中、不裁切:padding 隨卡片大小縮放 */
+      padding:clamp(34px,4.2vw,64px) clamp(40px,5vw,76px);
+      justify-content:center;
+      gap:clamp(12px,1.6vw,20px);
+      display:flex;flex-direction:column;
+    }
+    /* 內容超過一頁的卡片:高度自然延展(不鎖死16:9、不裁切、不需卡內捲) */
+    .slide:has(> .grp-block){
+      height:auto;
+      overflow:visible;
+      scroll-snap-align:start;
+    }
+
+    /* 桌面:內容多的容器改兩欄,一眼看完不需捲動 */
+    #s-life2 .life-list, #s-life3 .life-list, #s-life4 .life-list,
+    #s-dementia2 .dem-tech{
+      display:grid !important;
+      grid-template-columns:1fr 1fr;
+      gap:clamp(12px,1.4vw,18px) clamp(18px,2vw,28px);
+      align-content:center;
+    }
+    #s-flow .units{
+      display:grid !important;
+      grid-template-columns:1fr 1fr;
+      gap:clamp(12px,1.4vw,18px) clamp(18px,2vw,28px);
+    }
+    /* 兩欄頁的卡片內容收緊 */
+    #s-life2 .life .lb, #s-life3 .life .lb, #s-life4 .life .lb{padding:11px 15px;}
+    #s-life2 .life .lh, #s-life3 .life .lh, #s-life4 .life .lh{padding:9px 15px;}
+    /* 桌面下字級依卡片寬度自適應,避免內容過長溢出 */
+    .slide h1{font-size:clamp(2.4rem,6vw,5rem);}
+    .slide h2{font-size:clamp(1.5rem,3.4vw,2.8rem);margin-bottom:.3em;}
+    .slide h3{font-size:clamp(1.05rem,2vw,1.5rem);}
+    .slide p,.slide .lead{font-size:clamp(.95rem,1.5vw,1.25rem);}
+    .pageno{top:18px;right:24px;}
+
+    /* 內容容器在卡片內自然置中,不堆頂 */
+    .slide > .info-grid,.slide > .units,.slide > .duo,.slide > .life-list,
+    .slide > .tech-list,.slide > .pillars,.slide > .stage-list,.slide > .dem-tech,
+    .slide > .grp-block,.slide > .trend,.slide > .myth-list,.slide > .vs-wrap,
+    .slide > .vendor,.slide > .subsidy,.slide > .warn,.slide > .spec{
+      max-height:100%;
+    }
+
+    /* 封面/結尾在桌面也維持滿版卡片(內部已是滿版設計) */
+    .slide.cover,.slide.closing{padding:0;gap:0;}
+
+    /* 浮動鈕在桌面放大一點、移到舞台外側角落 */
+    .nav-fab{right:20px;bottom:20px;}
+    .nav-fab a{width:48px;height:48px;font-size:1.3rem;}
+
+    /* 桌面操作提示 */
+    .deck-hint{
+      position:fixed;left:50%;bottom:14px;transform:translateX(-50%);
+      z-index:60;color:#d8c9ad;font-size:.78rem;font-weight:600;letter-spacing:.08em;
+      background:rgba(0,0,0,.4);padding:6px 16px;border-radius:30px;
+      border:1px solid rgba(216,201,173,.25);pointer-events:none;
+      opacity:0;animation:hintfade 5s ease forwards;
+    }
+    @keyframes hintfade{0%,70%{opacity:1}100%{opacity:0}}
+
+    /* 進度條在桌面更明顯 */
+    .progress{height:4px;}
+  }
+
+  /* —— 寬螢幕(≥ 1400px):卡片不要過大,維持舒適閱讀 —— */
+  @media (min-width:1400px){
+    .slide{
+      width:min(1280px, calc((100dvh - 56px) * 16 / 9));
+      height:min(720px, calc(1280px * 9 / 16));
+    }
+  }
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<!-- 浮動導覽:回目錄 / 回頂 -->
+<div class="nav-fab">
+  <a class="menu" href="#toc" aria-label="回到目錄">☰</a>
+  <a class="top" href="#top" aria-label="回到首頁">↑</a>
+</div>
+
+<!-- 桌面操作提示 -->
+<div class="deck-hint">用 ← → 方向鍵或滑鼠滾輪換頁</div>
+
+<div class="deck">
+
+  <!-- 封面 -->
+  <section class="slide cover" id="top">
+    <div class="cover-top">
+      <div class="kicker">新竹市長照中心 · 積分課</div>
+      <span class="wand">🪄</span>
+    </div>
+    <div class="cover-mid">
+      <span class="badge">以人為本 · 智慧科技</span>
+      <h1>生活魔法師</h1>
+      <div class="underline"></div>
+      <p class="sub">把日常的「做不到」,<br>變成<em>做得到</em>的魔法</p>
+    </div>
+    <div class="cover-bot">
+      <div class="meta">6 / 24（三）　<b>講師</b> 鍾孟修 職能治療師</div>
+      <a class="start-btn" href="#toc">進入課程 →</a>
+    </div>
+    <div class="scroll-hint">向下滑動 ↓</div>
+  </section>
+
+  <!-- 目錄 -->
+  <section class="slide toc" id="toc">
+    <span class="pageno">目錄</span>
+    <span class="eyebrow reveal">CONTENTS</span>
+    <h2 class="reveal d1">課程目錄</h2>
+    <div class="toc-grid">
+      <a class="toc-item reveal d1" href="#s-ice"><span class="tn">🎈</span><span class="tt">暖身破冰</span><span class="ta">→</span></a>
+      <a class="toc-item reveal d1" href="#s-gemini"><span class="tn">🤖</span><span class="tt">先學一招:問問 Gemini</span><span class="ta">→</span></a>
+      <a class="toc-item reveal d1" href="#s-typeless"><span class="tn">🎙️</span><span class="tt">再學一招:Typeless 語音輸入</span><span class="ta">→</span></a>
+      <a class="toc-item reveal d1" href="#s-info"><span class="tn">·</span><span class="tt">課程資訊</span><span class="ta">→</span></a>
+      <a class="toc-item reveal d2" href="#s-design"><span class="tn">1</span><span class="tt">通用設計 × 人因設計</span><span class="ta">→</span></a>
+      <a class="toc-item reveal d2" href="#s-life"><span class="tn">★</span><span class="tt">生活十二面向的應用</span><span class="ta">→</span></a>
+      <a class="toc-item reveal d2" href="#s-dementia"><span class="tn">🧠</span><span class="tt">失智症專章:設計・科技・速查表</span><span class="ta">→</span></a>
+      <a class="toc-item reveal d2" href="#s-special"><span class="tn">🦾</span><span class="tt">特殊族群輔具:聽・視・自閉・截肢</span><span class="ta">→</span></a>
+      <a class="toc-item reveal d2" href="#s-theme"><span class="tn">🫂</span><span class="tt">主題輔具:安撫・提醒・遠端關懷</span><span class="ta">→</span></a>
+      <a class="toc-item reveal d2" href="#s-principle"><span class="tn">🎯</span><span class="tt">輔具挑選原則</span><span class="ta">→</span></a>
+      <a class="toc-item reveal d2" href="#s-evidence"><span class="tn">📊</span><span class="tt">研究實證與細部輔具挑選</span><span class="ta">→</span></a>
+      <a class="toc-item reveal d3" href="#s-myth"><span class="tn">💡</span><span class="tt">破除常見迷思</span><span class="ta">→</span></a>
+      <a class="toc-item reveal d3" href="#s-tech"><span class="tn">2</span><span class="tt">長照 3.0 智慧科技輔具</span><span class="ta">→</span></a>
+      <a class="toc-item reveal d3" href="#s-subsidy"><span class="tn">$</span><span class="tt">補助新制與申請流程</span><span class="ta">→</span></a>
+      <a class="toc-item reveal d4" href="#s-institution"><span class="tn">🏥</span><span class="tt">住宿型機構補助</span><span class="ta">→</span></a>
+      <a class="toc-item reveal d4" href="#s-warn"><span class="tn">!</span><span class="tt">注意事項與廠商認識</span><span class="ta">→</span></a>
+      <a class="toc-item reveal d4" href="#s-recover"><span class="tn">3</span><span class="tt">復能型日照與科技導入</span><span class="ta">→</span></a>
+      <a class="toc-item reveal d4" href="#s-ai"><span class="tn">🤖</span><span class="tt">AI 應用:工作・個案・LLM 與 Agent</span><span class="ta">→</span></a>
+    </div>
+  </section>
+
+  <!-- 破冰 1:歡迎 + 你today怎麼來的 -->
+  <section class="slide" id="s-ice">
+    <span class="pageno">暖身</span>
+    <span class="eyebrow reveal">WARM UP</span>
+    <h2 class="reveal d1">先別急著上課,<br><span class="accent">聊兩句 👋</span></h2>
+    <p class="lead reveal d2" style="margin-bottom:22px;">在進入正題前,我們花三分鐘暖身,讓彼此先熱起來。</p>
+    <div class="ice-q reveal d2">
+      <span class="qn">🚗</span>
+      <div class="qb"><h3>暖身一:你今天怎麼來的?</h3>
+      <p>走路、騎車、開車、還是搭車?——其實這每一段路,都用到了今天要談的「以人為本設計」。等等你就會發現。</p></div>
+    </div>
+    <div class="ice-q reveal d3" style="margin-top:14px;">
+      <span class="qn">🙋</span>
+      <div class="qb"><h3>暖身二:轉頭跟旁邊的人說</h3>
+      <p>「我是 ___,我服務的長輩最常跟我說『這個我自己不會用』。」——記住這句話,等等看完課,你會有新答案。</p></div>
+    </div>
+  </section>
+
+  <!-- 破冰 2:小投票 -->
+  <section class="slide" style="background:var(--paper2);" id="s-ice2">
+    <span class="pageno">暖身投票</span>
+    <span class="eyebrow reveal">QUICK POLL</span>
+    <h2 class="reveal d1">猜猜看 🤔</h2>
+    <p class="lead reveal d2" style="margin-bottom:18px;">長輩在家最常「跌倒」的地方是哪裡?點一個你覺得的答案:</p>
+    <div class="ice-poll reveal d2">
+      <div class="ice-opt" onclick="pick(this)"><span class="dot"></span>廚房</div>
+      <div class="ice-opt" onclick="pick(this)"><span class="dot"></span>臥室</div>
+      <div class="ice-opt" onclick="pick(this)"><span class="dot"></span>樓梯</div>
+      <div class="ice-opt" onclick="pick(this)"><span class="dot"></span>浴室</div>
+    </div>
+    <p class="note reveal d3" id="poll-ans" style="opacity:.55;">點選後看答案 ⤴</p>
+  </section>
+
+  <!-- 科技應用:問問 Gemini -->
+  <section class="slide" id="s-gemini">
+    <span class="pageno">先學一招</span>
+    <span class="eyebrow reveal">AI TIP</span>
+    <h2 class="reveal d1">這份簡報,<span class="accent-t">會自己回答問題</span></h2>
+    <div class="gem-hero reveal d2">
+      <span class="e">🤖</span>
+      <h3>用 Chrome「問問 Gemini」</h3>
+      <p>每一頁看不懂、想知道更多?<br>讓瀏覽器內建的 AI 直接幫你解釋這一頁。</p>
+    </div>
+    <div class="gem-steps">
+      <div class="gem-step reveal d2"><span class="sn">1</span><div class="sb"><b>用 Chrome 開這份簡報</b><span>手機或電腦的 Chrome 瀏覽器都可以。</span></div></div>
+      <div class="gem-step reveal d3"><span class="sn">2</span><div class="sb"><b>呼叫 Gemini</b><span>電腦版點網址列旁/側邊的 Gemini 圖示;手機長按頁面或從選單找「問問 Gemini / Ask about this page」。</span></div></div>
+      <div class="gem-step reveal d4"><span class="sn">3</span><div class="sb"><b>直接問它這一頁</b><span>它會讀目前畫面,用白話解釋重點、補充資料。</span></div></div>
+    </div>
+    <div class="gem-try reveal d4">
+      <b>試試這樣問 👇</b>
+      <span class="ex">「這一頁的『自立支援』是什麼意思?用照服員聽得懂的話解釋。」</span>
+      <span class="ex">「幫我整理這頁的補助重點,並列出我該打電話問什麼。」</span>
+    </div>
+    <p class="note reveal d4">各裝置 Chrome 版本的入口位置可能略有不同;若找不到「問問 Gemini」,可更新 Chrome 或改用 Gemini App 貼上頁面網址詢問。AI 回答僅供參考,實際補助與臨床判斷仍以官方與專業評估為準。</p>
+  </section>
+
+  <!-- Typeless 語音輸入體驗 -->
+  <section class="slide" style="background:var(--paper2);" id="s-typeless">
+    <span class="pageno">再學一招</span>
+    <span class="eyebrow reveal" style="background:#5a4a8a;">AI TIP 2</span>
+    <h2 class="reveal d1">寫紀錄好累?<span style="color:#5a4a8a;">用講的就好</span></h2>
+    <div class="gem-hero reveal d2" style="background:#5a4a8a;">
+      <span class="e">🎙️</span>
+      <h3>Typeless：用嘴巴打字</h3>
+      <p>對著手機或電腦講話,它就幫你變成通順的文字。對每天要寫一堆紀錄、訊息的我們,超有感。</p>
+    </div>
+    <div class="gem-steps">
+      <div class="gem-step reveal d2" style="border-left-color:#5a4a8a;"><span class="sn" style="background:#5a4a8a;">1</span><div class="sb"><b>手機或電腦都能裝</b><span>支援 iOS、Android、Windows、macOS;手機到 App Store / Google Play 搜「Typeless」,電腦到 typeless.com 下載。</span></div></div>
+      <div class="gem-step reveal d3" style="border-left-color:#5a4a8a;"><span class="sn" style="background:#5a4a8a;">2</span><div class="sb"><b>對著它說話</b><span>按住快捷鍵(電腦)或開鍵盤(手機)直接講,文字就出現在游標處。支援中文、中英混說。</span></div></div>
+      <div class="gem-step reveal d4" style="border-left-color:#5a4a8a;"><span class="sn" style="background:#5a4a8a;">3</span><div class="sb"><b>它會自動幫你修</b><span>去掉「嗯、啊」等贅字、刪重複、聽懂你說到一半的更正,只留最後想講的。比打字快好幾倍。</span></div></div>
+    </div>
+    <div class="gem-try reveal d4" style="border-color:#5a4a8a;background:rgba(90,74,138,.12);">
+      <b style="color:#5a4a8a;">想想能用在哪 👇</b>
+      <span class="ex">寫個案訪視紀錄、交班記事——用講的,幾分鐘搞定。</span>
+      <span class="ex">回 LINE 給家屬、打衛教訊息,邊走邊講就好。</span>
+    </div>
+    <p class="note reveal d4">新用戶有 30 天 Pro 試用,之後轉免費方案(約每週 4,000 字),輕量使用免費就夠。語音處理需連網,但採零資料保留、不用你的內容訓練模型。<b>提醒:涉及個案的可識別資料(姓名、病歷)避免輸入,或先去識別化——這點和後面「AI 三條線」一致。</b></p>
+  </section>
+
+  <!-- 課程資訊 -->
+  <section class="slide" id="s-info">
+    <span class="pageno">課程資訊</span>
+    <span class="eyebrow reveal">COURSE INFO</span>
+    <h2 class="reveal d1">這堂課,<span class="accent">關於什麼?</span></h2>
+    <p class="lead reveal d2" style="margin-bottom:28px;">當科技走進長照,輔具不再只是器材,<br>而是讓每個人活得更有尊嚴的魔法。</p>
+    <div class="info-grid">
+      <div class="info-row reveal d2"><span class="ic">📍</span><div><b>地點</b><span>新竹市東區中央路 241 號 7 樓</span></div></div>
+      <div class="info-row reveal d3"><span class="ic">👥</span><div><b>對象</b><span>照專、A 個管、居督、志工</span></div></div>
+      <div class="info-row reveal d4"><span class="ic">🎯</span><div><b>目標</b><span>認識以人為本的設計理念,並掌握 7/1 上路的智慧科技輔具新制</span></div></div>
+    </div>
+  </section>
+
+  <!-- 通用vs人因 -->
+  <section class="slide" id="s-design">
+    <span class="pageno">第一段</span>
+    <span class="eyebrow reveal">CHAPTER 1</span>
+    <h2 class="reveal d1">兩種<span class="accent-t">「以人為本」</span>的設計</h2>
+    <div class="duo">
+      <div class="card t reveal d2"><h3>🌍 通用設計 Universal Design</h3>
+        <p>不為特定族群另外設計,而是一開始就讓<b>所有人都能使用</b>——無論年齡、能力或狀態。</p>
+        <div class="chip-row"><span class="chip">公平使用</span><span class="chip">簡單直覺</span><span class="chip">低體力負擔</span></div></div>
+      <div class="card a reveal d3"><h3>🧍 人因設計 Ergonomics</h3>
+        <p>從<b>人的身體與行為</b>出發,讓工具配合人,而不是讓人去遷就工具。</p>
+        <div class="chip-row"><span class="chip">省力</span><span class="chip">安全</span><span class="chip">舒適合手</span></div></div>
+    </div>
+  </section>
+
+  <!-- ===== 生活應用 開場 ===== -->
+  <section class="slide" style="background:var(--paper2);" id="s-life">
+    <span class="pageno">生活應用</span>
+    <span class="eyebrow reveal">IN DAILY LIFE</span>
+    <h2 class="reveal d1">設計,<span class="accent-t">藏在生活每個動作裡</span></h2>
+    <p class="lead life-intro reveal d2">以下從長輩一天的十二個生活面向,看「通用設計」與「人因設計」如何各自發揮。</p>
+    <p class="reveal d3" style="font-weight:700;color:var(--teal-deep);">
+      <span style="background:var(--teal-deep);color:#fff;padding:3px 9px;border-radius:5px;font-size:.78rem;">通用設計</span> 讓所有人都用得到　
+      <span style="background:var(--amber-deep);color:#fff;padding:3px 9px;border-radius:5px;font-size:.78rem;margin-left:6px;">人因設計</span> 讓這個人用得順
+    </p>
+  </section>
+
+  <!-- 生活應用 1:進食、穿脫衣、居家環境、行動 -->
+  <section class="slide" id="s-life2">
+    <span class="pageno">生活應用 ①</span>
+    <span class="eyebrow reveal">EAT · DRESS · HOME · MOVE</span>
+    <div class="life-list">
+      <div class="life reveal d1">
+        <div class="lh"><span class="e">🍚</span><b>進食</b></div>
+        <div class="lb">
+          <div class="seg u"><span class="lbl">通用設計</span><p>餐桌統一可容納輪椅入座的高度與深度,菜單用大字與圖示,人人看得懂、坐得進。</p></div>
+          <div class="seg e"><span class="lbl">人因設計</span><p>依個人握力給加粗防滑握把、防灑碗盤、彎角湯匙;手抖者用加重餐具,單手者用附吸盤的碗。</p></div>
+        </div>
+      </div>
+      <div class="life reveal d2">
+        <div class="lh"><span class="e">👕</span><b>穿脫衣</b></div>
+        <div class="lb">
+          <div class="seg u"><span class="lbl">通用設計</span><p>衣物採前開、寬鬆領口的通用版型,穿脫不必高舉手臂,所有體況者都好穿。</p></div>
+          <div class="seg e"><span class="lbl">人因設計</span><p>依手部功能換成魔鬼氈取代鈕扣、加大拉鍊環、穿衣輔助桿;偏癱者用「患側先穿、健側先脫」原則。</p></div>
+        </div>
+      </div>
+      <div class="life reveal d3">
+        <div class="lh"><span class="e">🏠</span><b>居家環境</b></div>
+        <div class="lb">
+          <div class="seg u"><span class="lbl">通用設計</span><p>無門檻、寬走道、感應燈、大面開關,讓行動不便、視力退化的人都能安全在家移動。</p></div>
+          <div class="seg e"><span class="lbl">人因設計</span><p>依長輩慣用手與身高調整扶手位置與高度、家具邊角防撞,動線配合他的生活習慣設計。</p></div>
+        </div>
+      </div>
+      <div class="life reveal d4">
+        <div class="lh"><span class="e">🚶</span><b>行動</b></div>
+        <div class="lb">
+          <div class="seg u"><span class="lbl">通用設計</span><p>斜坡道、防滑地面、低底盤公車,讓拿拐杖、推輪椅、推嬰兒車的人都能通行。</p></div>
+          <div class="seg e"><span class="lbl">人因設計</span><p>依下肢肌力與平衡選助行器、四腳拐或輪椅,握把高度配合身高,煞車配合握力調整。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 生活應用 2:學習、娛樂、沐浴、盥洗 -->
+  <section class="slide" style="background:var(--paper2);" id="s-life3">
+    <span class="pageno">生活應用 ②</span>
+    <span class="eyebrow reveal">LEARN · PLAY · BATH · WASH</span>
+    <div class="life-list">
+      <div class="life reveal d1">
+        <div class="lh"><span class="e">📖</span><b>學習</b></div>
+        <div class="lb">
+          <div class="seg u"><span class="lbl">通用設計</span><p>教材用大字、高對比、可調語速與字幕,圖文並陳,讓視聽退化的長輩都能參與課程。</p></div>
+          <div class="seg e"><span class="lbl">人因設計</span><p>依個人認知速度放慢步調、給放大鏡或閱讀架;手機介面依使用習慣簡化按鍵與字級。</p></div>
+        </div>
+      </div>
+      <div class="life reveal d2">
+        <div class="lh"><span class="e">🎲</span><b>娛樂</b></div>
+        <div class="lb">
+          <div class="seg u"><span class="lbl">通用設計</span><p>大牌面麻將、大字撲克、好握的桌遊,設計成不同能力都能同桌同樂。</p></div>
+          <div class="seg e"><span class="lbl">人因設計</span><p>依興趣與手功能客製活動——能畫的給粗筆桿,愛唱的給輕量麥克風,坐姿配合復能目標。</p></div>
+        </div>
+      </div>
+      <div class="life reveal d3">
+        <div class="lh"><span class="e">🚿</span><b>沐浴</b></div>
+        <div class="lb">
+          <div class="seg u"><span class="lbl">通用設計</span><p>無門檻淋浴間、防滑地磚、恆溫水龍頭,所有人洗澡都安全、不怕燙也不怕滑。</p></div>
+          <div class="seg e"><span class="lbl">人因設計</span><p>依坐站能力選洗澡椅或移位洗澡椅,扶手裝在慣用手側,蓮蓬頭加長軟管配合坐姿。</p></div>
+        </div>
+      </div>
+      <div class="life reveal d4">
+        <div class="lh"><span class="e">🪥</span><b>盥洗</b></div>
+        <div class="lb">
+          <div class="seg u"><span class="lbl">通用設計</span><p>洗手台下方留空可輪椅進入、單桿式水龍頭好操作,鏡子可下傾讓坐姿者也照得到。</p></div>
+          <div class="seg e"><span class="lbl">人因設計</span><p>依握力給加粗牙刷柄、加長梳、自動擠牙膏器;單手者用固定式指甲剪。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 生活應用 3:大小便、睡眠、外出 -->
+  <section class="slide" id="s-life4">
+    <span class="pageno">生活應用 ③</span>
+    <span class="eyebrow reveal">TOILET · SLEEP · OUTING · INTIMACY</span>
+    <div class="life-list">
+      <div class="life reveal d1">
+        <div class="lh"><span class="e">🚽</span><b>大小便</b></div>
+        <div class="lb">
+          <div class="seg u"><span class="lbl">通用設計</span><p>無障礙廁所、兩側扶手、足夠迴轉空間,讓使用輪椅或攙扶者都能獨立如廁、維護尊嚴。</p></div>
+          <div class="seg e"><span class="lbl">人因設計</span><p>依下肢力量加馬桶增高器或扶手架、夜間放床邊便盆椅;失禁者依活動量選褲型或黏貼型。</p></div>
+        </div>
+      </div>
+      <div class="life reveal d2">
+        <div class="lh"><span class="e">😴</span><b>睡眠</b></div>
+        <div class="lb">
+          <div class="seg u"><span class="lbl">通用設計</span><p>床高設計成方便上下、床邊留照明與呼叫鈕,讓不同體況者都能安全起身。</p></div>
+          <div class="seg e"><span class="lbl">人因設計</span><p>依臥床狀況選可調高度與背靠的電動床、減壓氣墊床防壓瘡;床欄高度配合翻身能力。</p></div>
+        </div>
+      </div>
+      <div class="life reveal d3">
+        <div class="lh"><span class="e">🚌</span><b>外出</b></div>
+        <div class="lb">
+          <div class="seg u"><span class="lbl">通用設計</span><p>低地板公車、無障礙計程車、騎樓整平、清楚的大字指標,讓所有人都能安心出門。</p></div>
+          <div class="seg e"><span class="lbl">人因設計</span><p>依體力與距離選輕量輪椅或電動代步車,座墊與背靠配合身形,把手高度配合推行者。</p></div>
+        </div>
+      </div>
+      <div class="life reveal d4">
+        <div class="lh"><span class="e">💗</span><b>親密與性</b></div>
+        <div class="lb">
+          <div class="seg u"><span class="lbl">通用設計</span><p>這是常被忽略卻關乎尊嚴的需求。空間給予隱私(可上鎖的房門、單人房選擇)、機構建立尊重身體自主的友善文化,讓親密需求被正視而非當作問題。</p></div>
+          <div class="seg e"><span class="lbl">人因設計</span><p>依身體狀況提供支撐用枕、體位輔助墊以維持舒適與安全;對失能或失智者,照顧者需理解其表達方式,並在保護與尊重間取得平衡。</p></div>
+        </div>
+      </div>
+    </div>
+    <p class="note reveal d4">原則:<b>通用設計</b>先把環境與產品做到「人人可用」;<b>人因設計</b>再依每位長輩的身體功能與習慣「量身微調」。兩者搭配,才是真正以人為本。</p>
+  </section>
+
+  <!-- 失智專章 1:設計原則 -->
+  <section class="slide" id="s-dementia">
+    <span class="pageno">失智專章</span>
+    <span class="eyebrow reveal" style="background:#6b4a7a;">DEMENTIA · DESIGN</span>
+    <h2 class="reveal d1">失智長輩的<span style="color:#6b4a7a;">設計,不一樣</span></h2>
+    <div class="dem-hero reveal d2">
+      <span class="e">🧠</span>
+      <h3>記憶會退、定向會亂、判斷會弱</h3>
+      <p>失智不只是「忘記」。空間感、辨識力、判斷力都受影響,所以設計重點是:減少混亂、給對提示、保住安全。</p>
+      <div class="dem-stage"><span>初期:易走失</span><span>中期:定向混亂</span><span>晚期:全面依賴</span></div>
+    </div>
+    <div class="duo" style="margin-top:16px;">
+      <div class="card t reveal d3"><h3>🌍 通用設計</h3>
+        <p>環境給<b>清楚一致的線索</b>:房間用圖示+大字標示(廁所貼馬桶圖)、地面顏色單純不用複雜花紋(會被誤認成洞或障礙)、動線簡單好懂、照明充足不刺眼。</p></div>
+      <div class="card a reveal d4"><h3>🧍 人因設計</h3>
+        <p>依<b>個人習慣與生命史</b>調整:用他熟悉的舊物件當提示、把危險物品(瓦斯、藥)收到他打不開處、保留他「還做得到」的步驟讓他自己完成,維持成就感。</p></div>
+    </div>
+  </section>
+
+  <!-- 失智專章 2:科技輔具應用 -->
+  <section class="slide" style="background:var(--paper2);" id="s-dementia2">
+    <span class="pageno">失智科技</span>
+    <span class="eyebrow reveal" style="background:#6b4a7a;">DEMENTIA · TECH</span>
+    <h2 class="reveal d1">科技,怎麼幫<span style="color:#6b4a7a;">失智照顧?</span></h2>
+    <div class="dem-tech">
+      <div class="dem-card reveal d2">
+        <div class="dh"><span class="e">📍</span><b>GPS 個人衛星定位器</b></div>
+        <div class="dr help"><span class="k">幫助</span><p>初中期最常見的「走失」問題。手錶/鑰匙圈/吊飾型,可即時定位、電子圍籬(離開設定範圍就通知)、SOS 一鍵求救。</p></div>
+        <div class="dr note"><span class="k">細節</span><p>失智者常因固著性<b>抗拒配戴</b>——選輕巧的(20克級)、藏進平安符/鞋帶/衣領;留意需充電(待機約3–5天)與 4G 訊號死角。</p></div>
+      </div>
+      <div class="dem-card reveal d3">
+        <div class="dh"><span class="e">🛏️</span><b>離床 / 安全看視感測</b></div>
+        <div class="dr help"><span class="k">幫助</span><p>夜間遊走、跌倒風險高。離床即通知,毫米波雷達在暗處與浴室也能偵測,且不錄影、顧及隱私。</p></div>
+        <div class="dr note"><span class="k">細節</span><p>對日夜顛倒、夜間躁動的失智者特別有用;靈敏度要校調,避免一翻身就誤報、反而干擾照顧者。</p></div>
+      </div>
+      <div class="dem-card reveal d4">
+        <div class="dh"><span class="e">⏰</span><b>提示與提醒科技</b></div>
+        <div class="dr help"><span class="k">幫助</span><p>語音/圖像提醒吃藥、喝水、回診;智慧藥盒漏服通報。用「對的提示」補上退化的記憶。</p></div>
+        <div class="dr note"><span class="k">細節</span><p>提示要<b>單純、一次一件</b>;太多訊息反而造成混亂焦慮。搭配固定作息效果最好。</p></div>
+      </div>
+      <div class="dem-card reveal d5">
+        <div class="dh"><span class="e">🧩</span><b>認知互動 / 懷舊科技</b></div>
+        <div class="dr help"><span class="k">幫助</span><p>互動遊戲、懷舊影音、陪伴機器人,延緩認知退化、安撫情緒、減少黃昏症候群躁動。</p></div>
+        <div class="dr note"><span class="k">細節</span><p>選他生命史有共鳴的內容(老歌、老照片);科技是輔助,真人陪伴與情感連結仍不可取代。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 失智專章 3:補助與注意 -->
+  <section class="slide" id="s-dementia3">
+    <span class="pageno">失智補助</span>
+    <span class="eyebrow reveal" style="background:#6b4a7a;">SUBSIDY · CAUTION</span>
+    <h2 class="reveal d1">定位器<span class="accent">有補助</span>,但要注意</h2>
+    <div class="subsidy reveal d2" style="background:rgba(107,74,122,.12);border-color:#6b4a7a;">
+      <div>個人衛星定位器補助　<span class="big" style="color:#6b4a7a;">一般戶 5,000 元</span></div>
+      <ul>
+        <li>低收入戶補助 <span style="font-weight:800;">10,000 元</span>;市價約 7,000 元,扣補助後家屬負擔不大。</li>
+        <li>對象:失智症、智能障礙、自閉症,<span style="font-weight:800;">有獨立外出能力且有走失之虞</span>,經輔具中心評估。</li>
+        <li>需自費每月約 100 多元電信費;記得「先評估核定、再購買申請」。</li>
+      </ul>
+    </div>
+    <div class="warn reveal d3" style="margin-top:16px;">
+      <ul>
+        <li><span class="n">!</span><div><b>科技是輔助,不是免責。</b>定位器會沒電、訊號會中斷,主動關心與環境防護(門口障眼法、門鈴提醒)仍要並行。</div></li>
+        <li><span class="n">!</span><div><b>尊重與隱私的拿捏。</b>監測是為了安全,不是控制。導入時盡量取得長輩理解,維護其尊嚴。</div></li>
+      </ul>
+    </div>
+    <p class="note reveal d3">資料來源:衛福部全國輔具資源中心、台灣失智症協會、愛長照、長照喵等。補助額度與資格依各縣市公告,實際請洽輔具中心或 1966。</p>
+  </section>
+
+  <!-- 失智三階段輔具速查表 -->
+  <section class="slide" style="background:var(--paper2);" id="s-dementia4">
+    <span class="pageno">失智速查</span>
+    <span class="eyebrow reveal" style="background:#6b4a7a;">QUICK GUIDE</span>
+    <h2 class="reveal d1">三階段,<span style="color:#6b4a7a;">該用哪些輔具?</span></h2>
+    <p class="lead reveal d2" style="margin-bottom:16px;">失智是進展性的,不同階段需求不同。一張表看懂怎麼搭配。</p>
+    <div class="stage-list">
+      <div class="stage-card s1 reveal d2">
+        <div class="sh"><span class="lv">初</span><div class="st"><b>初期 · 還能自理,易走失</b><span>記憶與定向開始退化,生活大致能自主</span></div></div>
+        <div class="sb">
+          <div class="seg"><span class="k">需求</span><p>防走失、提醒記憶、維持原有能力與作息。</p></div>
+          <div class="seg"><span class="k">一般</span><p>大字行事曆、貼圖標示、愛心手鍊、固定擺放的提示板。</p></div>
+          <div class="seg"><span class="k t">科技</span><p>GPS 個人衛星定位器、智慧藥盒、語音/圖像提醒、認知互動遊戲(延緩退化)。</p></div>
+        </div>
+      </div>
+      <div class="stage-card s2 reveal d3">
+        <div class="sh"><span class="lv">中</span><div class="st"><b>中期 · 定向混亂,需協助</b><span>易迷路、日夜顛倒、BPSD 行為精神症狀增加</span></div></div>
+        <div class="sb">
+          <div class="seg"><span class="k">需求</span><p>環境防護、夜間安全、降低混亂與焦慮、分擔照顧。</p></div>
+          <div class="seg"><span class="k">一般</span><p>門口障眼法/門鈴、單純地面顏色、房間圖示標示、防滑與扶手。</p></div>
+          <div class="seg"><span class="k t">科技</span><p>離床偵測、安全看視感測、走失定位、懷舊影音安撫、感測夜間遊走通報。</p></div>
+        </div>
+      </div>
+      <div class="stage-card s3 reveal d4">
+        <div class="sh"><span class="lv">晚</span><div class="st"><b>晚期 · 全面依賴,多臥床</b><span>行動與表達能力嚴重受限,照顧需求高</span></div></div>
+        <div class="sb">
+          <div class="seg"><span class="k">需求</span><p>預防壓瘡與併發症、移位安全、減輕照顧者負荷、舒適與尊嚴。</p></div>
+          <div class="seg"><span class="k">一般</span><p>電動照顧床、減壓氣墊床、移位滑墊、抽吸與餵食輔具。</p></div>
+          <div class="seg"><span class="k t">科技</span><p>電動移位機、生理監測(心率/血氧)、智慧尿濕感測、離床與翻身提醒。</p></div>
+        </div>
+      </div>
+    </div>
+    <p class="note reveal d4">提醒:階段會重疊、進展因人而異,以「當下功能」而非單看分期來選輔具。租賃制(智慧科技組)特別適合會持續變化的失智者,可隨體況更換。</p>
+  </section>
+
+  <!-- 特殊族群總覽 -->
+  <section class="slide" style="background:var(--paper2);" id="s-special">
+    <span class="pageno">特殊族群</span>
+    <span class="eyebrow reveal" style="background:#3a6ea5;">SPECIAL NEEDS</span>
+    <h2 class="reveal d1">不只長者,<span style="color:#2c557f;">這些族群也需要</span></h2>
+    <p class="lead reveal d2" style="margin-bottom:20px;">輔具的對象很廣。接下來認識四類常見的特殊需求族群,以及一般輔具與科技輔具如何搭配。</p>
+    <div class="toc-grid">
+      <a class="toc-item reveal d2" href="#s-hearing"><span class="tn">👂</span><span class="tt">聽覺障礙</span><span class="ta">→</span></a>
+      <a class="toc-item reveal d3" href="#s-vision"><span class="tn">👁️</span><span class="tt">視覺障礙</span><span class="ta">→</span></a>
+      <a class="toc-item reveal d3" href="#s-autism"><span class="tn">🧩</span><span class="tt">自閉症 / 自閉症類群</span><span class="ta">→</span></a>
+      <a class="toc-item reveal d4" href="#s-amputee"><span class="tn">🦾</span><span class="tt">截肢 / 肢體缺損</span><span class="ta">→</span></a>
+    </div>
+  </section>
+
+  <!-- 聽障 -->
+  <section class="slide" id="s-hearing">
+    <span class="pageno">聽覺障礙</span>
+    <span class="eyebrow reveal" style="background:#3a6ea5;">HEARING</span>
+    <h2 class="reveal d1">聽不見,<span style="color:#2c557f;">用科技補回來</span></h2>
+    <div class="grp-hero reveal d2" style="background:#3a6ea5;">
+      <span class="e">👂</span>
+      <h3>從「放大聲音」到「聽得清楚」</h3>
+      <p>重點不只是變大聲,而是在吵雜環境也能聽清語音。先評估聽損程度與型態,再配對工具。</p>
+    </div>
+    <div class="grp-block basic reveal d3">
+      <span class="bt">🔧 一般輔具</span>
+      <div class="grp-items">
+        <div class="grp-item"><b>助聽器</b><span>放大並調校聲音,依聽損曲線個別設定。耳掛/耳內/口袋型。</span></div>
+        <div class="grp-item"><b>輔聽器 / 集音器</b><span>輕度或暫時需求的入門選擇,價格較低。</span></div>
+      </div>
+    </div>
+    <div class="grp-block tech reveal d4">
+      <span class="bt">🤖 科技輔具</span>
+      <div class="grp-items">
+        <div class="grp-item"><b>人工電子耳</b><span>重度/極重度感音性聽損,繞過受損內耳直接刺激聽神經。需手術。</span></div>
+        <div class="grp-item"><b>藍牙 / FM 調頻系統</b><span>教室、會議直接把說話者聲音傳入助聽器,大幅提升吵雜環境清晰度。</span>
+          <span class="brand">Phonak</span><span class="brand">Oticon</span><span class="brand">ReSound</span><span class="brand">耳寶</span></div>
+        <div class="grp-item"><b>即時語音轉文字 App</b><span>手機把對話轉成字幕,溝通即時看得到。</span></div>
+      </div>
+    </div>
+    <div class="grp-note reveal d4"><b>細節與補助:</b><p>領有聽覺類身障證明者,助聽器、人工電子耳依聽損與經濟狀況有不同補助;學齡兒童另有 FM 系統補助。通路如科林、元健等多為特約、可協助代償墊付。配戴後務必做適應與調校追蹤。</p></div>
+  </section>
+
+  <!-- 視障 -->
+  <section class="slide" style="background:var(--paper2);" id="s-vision">
+    <span class="pageno">視覺障礙</span>
+    <span class="eyebrow reveal" style="background:#3a6ea5;">VISION</span>
+    <h2 class="reveal d1">看不到,<span style="color:#2c557f;">用聽的、用摸的</span></h2>
+    <div class="grp-hero reveal d2" style="background:#5a4a8a;">
+      <span class="e">👁️</span>
+      <h3>全盲與弱視,需求不同</h3>
+      <p>弱視重點是「放大與對比」,全盲重點是「轉成聲音或點字」。先分清楚再選工具。</p>
+    </div>
+    <div class="grp-block basic reveal d3">
+      <span class="bt">🔧 一般輔具</span>
+      <div class="grp-items">
+        <div class="grp-item"><b>白手杖</b><span>探測路面與障礙,視障者行動的基本配備。</span></div>
+        <div class="grp-item"><b>放大鏡 / 擴視機</b><span>弱視者放大書報文字;桌上型與手持型可選。</span></div>
+        <div class="grp-item"><b>點字 / 有聲書</b><span>觸覺與聽覺替代閱讀管道。</span></div>
+      </div>
+    </div>
+    <div class="grp-block tech reveal d4">
+      <span class="bt">🤖 科技輔具</span>
+      <div class="grp-items">
+        <div class="grp-item"><b>螢幕報讀軟體</b><span>把電腦/手機畫面文字唸出來。NVDA 免費開源,中華電信導盲鼠在地化。手機內建 VoiceOver / TalkBack。</span>
+          <span class="brand">NVDA</span><span class="brand">導盲鼠</span><span class="brand">VoiceOver</span></div>
+        <div class="grp-item"><b>AI 穿戴閱讀器</b><span>夾在眼鏡上,即時朗讀文字、辨識人臉/鈔票/顏色。</span>
+          <span class="brand">OrCam MyEye</span></div>
+        <div class="grp-item"><b>點字顯示器</b><span>把畫面文字轉成可觸摸的點字,搭配報讀軟體使用。</span></div>
+        <div class="grp-item"><b>語音導航 / 物品辨識 App</b><span>語音 GPS 引導行走、手機相機辨識周遭物品。</span></div>
+      </div>
+    </div>
+    <div class="grp-note reveal d4"><b>細節:</b><p>OCR 辨識會受字體、清晰度影響,正確率非百分百;全盲者操作 AI 閱讀器需較長訓練。視障類身障者可向特約廠商申請補助代償(如宇崝企業等)。</p></div>
+  </section>
+
+  <!-- 自閉症 -->
+  <section class="slide" id="s-autism">
+    <span class="pageno">自閉症</span>
+    <span class="eyebrow reveal" style="background:#3a6ea5;">AUTISM</span>
+    <h2 class="reveal d1">自閉症:<span style="color:#2c557f;">把抽象變具體</span></h2>
+    <div class="grp-hero reveal d2" style="background:#2c8a6a;">
+      <span class="e">🧩</span>
+      <h3>溝通、預測、安撫,三大需求</h3>
+      <p>自閉症類群常見口語溝通困難、需要可預測的結構、對感官刺激敏感。輔具圍繞這三點設計。</p>
+    </div>
+    <div class="grp-block basic reveal d3">
+      <span class="bt">🔧 一般輔具</span>
+      <div class="grp-items">
+        <div class="grp-item"><b>圖卡溝通 (PECS)</b><span>用圖片交換表達需求,替代或輔助口語。</span></div>
+        <div class="grp-item"><b>視覺化作息表</b><span>把一天流程用圖示排出來,降低對未知的焦慮。</span></div>
+        <div class="grp-item"><b>感統工具</b><span>加重毯、咬咬器、減壓球等,安撫過度或不足的感官需求。</span></div>
+      </div>
+    </div>
+    <div class="grp-block tech reveal d4">
+      <span class="bt">🤖 科技輔具</span>
+      <div class="grp-items">
+        <div class="grp-item"><b>AAC 擴大溝通 App</b><span>平板上的圖文/語音輸出溝通板,點圖就發聲,協助無口語者表達。</span></div>
+        <div class="grp-item"><b>社交故事 / 情緒辨識 App</b><span>用互動方式練習社交情境與情緒辨識。</span></div>
+        <div class="grp-item"><b>降噪耳機 / 穿戴提醒</b><span>阻隔過度聽覺刺激;穿戴裝置提示作息與冷靜策略。</span></div>
+      </div>
+    </div>
+    <div class="grp-note reveal d4"><b>細節:</b><p>關鍵是「一致、可預測、不過載」。導入新工具要漸進,避免突然改變引發抗拒;科技再好,仍需搭配行為與溝通的專業介入。</p></div>
+  </section>
+
+  <!-- 截肢 -->
+  <section class="slide" style="background:var(--paper2);" id="s-amputee">
+    <span class="pageno">截肢</span>
+    <span class="eyebrow reveal" style="background:#3a6ea5;">AMPUTATION</span>
+    <h2 class="reveal d1">截肢:<span style="color:#2c557f;">重建功能與外觀</span></h2>
+    <div class="grp-hero reveal d2" style="background:#a35a2c;">
+      <span class="e">🦾</span>
+      <h3>從「能用」到「像自己的」</h3>
+      <p>義肢要兼顧功能、舒適與外觀。殘肢狀況、活動需求、生活型態,都影響選擇。</p>
+    </div>
+    <div class="grp-block basic reveal d3">
+      <span class="bt">🔧 一般輔具</span>
+      <div class="grp-items">
+        <div class="grp-item"><b>傳統機械義肢</b><span>靠身體動作與纜線帶動,結構單純、耐用、好維護。</span></div>
+        <div class="grp-item"><b>裝飾型義肢</b><span>以外觀為主,恢復肢體完整感與心理支持。</span></div>
+        <div class="grp-item"><b>輪椅 / 助行輔具</b><span>下肢截肢過渡期或併用的移動方案。</span></div>
+      </div>
+    </div>
+    <div class="grp-block tech reveal d4">
+      <span class="bt">🤖 科技輔具</span>
+      <div class="grp-items">
+        <div class="grp-item"><b>肌電義肢 (Myoelectric)</b><span>偵測殘肢肌肉電訊號控制義肢開合,動作更自然細膩。</span></div>
+        <div class="grp-item"><b>智慧義膝 / 微處理器膝關節</b><span>感測步態自動調整阻尼,上下樓、走斜坡更穩更省力。</span></div>
+        <div class="grp-item"><b>3D 列印義肢</b><span>客製化、輕量、低成本,讓兒童成長期換件更可負擔。</span></div>
+      </div>
+    </div>
+    <div class="grp-note reveal d4"><b>細節:</b><p>義肢需由義肢師量身製作與對線,殘肢會隨時間變化需回診調整;高階肌電/智慧膝功能強但價格高、需訓練。先評估生活需求,不是越高階越適合。</p></div>
+  </section>
+
+  <!-- 一般×科技 搭配趨勢 -->
+  <section class="slide" id="s-trend">
+    <span class="pageno">搭配趨勢</span>
+    <span class="eyebrow reveal" style="background:#3a6ea5;">SYNERGY · TREND</span>
+    <h2 class="reveal d1">一般 × 科技,<span style="color:#2c557f;">怎麼搭?</span></h2>
+    <p class="lead reveal d2" style="margin-bottom:18px;">科技不是要取代傳統輔具,而是補強它做不到的部分。趨勢有四:</p>
+    <div class="trend">
+      <div class="trend-row reveal d2"><span class="e">🧱</span><div><b>打底 + 加值</b><span>傳統輔具打基礎(白手杖、義肢、扶手),科技加值(AI辨識、感測、定位)。先有可靠的底,再疊科技。</span></div></div>
+      <div class="trend-row reveal d3"><span class="e">📱</span><div><b>手機就是平台</b><span>報讀、字幕、AAC、定位——越來越多功能濃縮進一支手機,降低門檻與成本,人人可及。</span></div></div>
+      <div class="trend-row reveal d4"><span class="e">🧠</span><div><b>AI 個人化</b><span>從「一體適用」走向「依個人功能自動調整」:智慧膝感測步態、助聽器分析環境、義肢學習肌肉訊號。</span></div></div>
+      <div class="trend-row reveal d5"><span class="e">🖨️</span><div><b>客製化普及</b><span>3D列印讓義肢、副木、握把能低成本量身製作,成長中的孩子也換得起。</span></div></div>
+    </div>
+    <div class="grp-note reveal d5"><b>核心原則:</b><p>先評估「人的功能與生活需求」,再決定一般與科技各佔多少。科技是手段不是目的;最好的搭配,是讓使用者用得久、用得順、用得有尊嚴。</p></div>
+  </section>
+
+  <!-- 主題輔具總覽 -->
+  <section class="slide" style="background:var(--paper2);" id="s-theme">
+    <span class="pageno">主題輔具</span>
+    <span class="eyebrow reveal" style="background:#3a6ea5;">BY NEED</span>
+    <h2 class="reveal d1">三種常見需求,<span style="color:#2c557f;">這樣選</span></h2>
+    <p class="lead reveal d2" style="margin-bottom:20px;">除了依「對象」,也可以依「需求」來找輔具。三個照顧現場最常遇到的:</p>
+    <div class="toc-grid">
+      <a class="toc-item reveal d2" href="#s-calm"><span class="tn">🫂</span><span class="tt">情緒安撫</span><span class="ta">→</span></a>
+      <a class="toc-item reveal d3" href="#s-remind"><span class="tn">⏰</span><span class="tt">提醒類</span><span class="ta">→</span></a>
+      <a class="toc-item reveal d3" href="#s-remote"><span class="tn">📹</span><span class="tt">家屬遠端關懷:視訊・雷達</span><span class="ta">→</span></a>
+    </div>
+  </section>
+
+  <!-- 情緒安撫 -->
+  <section class="slide" id="s-calm">
+    <span class="pageno">情緒安撫</span>
+    <span class="eyebrow reveal" style="background:#3a6ea5;">COMFORT</span>
+    <h2 class="reveal d1">安撫情緒,<span style="color:#2c557f;">讓不安平靜下來</span></h2>
+    <div class="grp-hero reveal d2" style="background:#7a6aaa;">
+      <span class="e">🫂</span>
+      <h3>躁動、焦慮、黃昏症候群</h3>
+      <p>失智、自閉或臥床者常因不安而躁動。安撫的關鍵是:給安全感、轉移注意、規律刺激。</p>
+    </div>
+    <div class="grp-block basic reveal d3">
+      <span class="bt">🔧 一般輔具</span>
+      <div class="grp-items">
+        <div class="grp-item"><b>加重毯 / 加重娃娃</b><span>適度壓力帶來被擁抱的安全感,緩解焦慮、幫助入睡。</span></div>
+        <div class="grp-item"><b>懷舊物件 / 撫觸玩偶</b><span>熟悉的老物、可撫摸的仿真寵物,安定情緒、喚起正向記憶。</span></div>
+        <div class="grp-item"><b>感官 / 觸覺刺激板</b><span>不同材質的觸摸板、忙碌毯,給手部有事做、降低躁動。</span></div>
+      </div>
+    </div>
+    <div class="grp-block tech reveal d4">
+      <span class="bt">🤖 科技輔具</span>
+      <div class="grp-items">
+        <div class="grp-item"><b>互動陪伴機器人</b><span>仿真寵物或對話機器人,會回應撫摸與聲音,減少孤單與夜間躁動。</span></div>
+        <div class="grp-item"><b>懷舊影音 / 音樂治療播放</b><span>播放生命史有共鳴的老歌與影像,安撫情緒、延緩退化。</span></div>
+        <div class="grp-item"><b>燈光 / 香氛情境調節</b><span>智慧燈光與情境模式,營造放鬆氛圍,協助穩定日夜節律。</span></div>
+      </div>
+    </div>
+    <div class="grp-note reveal d4"><b>細節:</b><p>安撫工具因人而異,要試過才知道有沒有效;選他生命史有連結的內容最有用。科技安撫仍不能取代真人陪伴與情感回應。</p></div>
+  </section>
+
+  <!-- 提醒類 -->
+  <section class="slide" style="background:var(--paper2);" id="s-remind">
+    <span class="pageno">提醒類</span>
+    <span class="eyebrow reveal" style="background:#3a6ea5;">REMINDER</span>
+    <h2 class="reveal d1">該做的事,<span style="color:#2c557f;">不再忘記</span></h2>
+    <div class="grp-hero reveal d2" style="background:#c08a3e;">
+      <span class="e">⏰</span>
+      <h3>吃藥、喝水、回診、關火</h3>
+      <p>記憶退化最直接的風險是「忘記」。提醒工具補上記憶缺口,也降低用藥與安全意外。</p>
+    </div>
+    <div class="grp-block basic reveal d3">
+      <span class="bt">🔧 一般輔具</span>
+      <div class="grp-items">
+        <div class="grp-item"><b>分格藥盒 / 大字行事曆</b><span>按日期分裝藥物、把待辦寫大字貼明顯處,最簡單可靠。</span></div>
+        <div class="grp-item"><b>定時鬧鐘 / 計時器</b><span>固定時間響鈴,提示吃藥、關火、起身活動。</span></div>
+      </div>
+    </div>
+    <div class="grp-block tech reveal d4">
+      <span class="bt">🤖 科技輔具</span>
+      <div class="grp-items">
+        <div class="grp-item"><b>智慧藥盒</b><span>到時間亮燈/響鈴,漏服自動通報家人,確保按時服藥。</span></div>
+        <div class="grp-item"><b>語音 / 圖像提醒裝置</b><span>用語音或圖片提示,適合不識字或視力退化者;可錄家人聲音更親切。</span></div>
+        <div class="grp-item"><b>瓦斯 / 火源安全感測</b><span>偵測忘記關火、瓦斯外洩,自動斷氣並通知,防範失智者居家風險。</span></div>
+        <div class="grp-item"><b>手機 / 智慧音箱提醒</b><span>設定回診、喝水、運動提醒,家人可遠端代設定。</span></div>
+      </div>
+    </div>
+    <div class="grp-note reveal d4"><b>細節:</b><p>提醒要「單純、一次一件」,太多反而混亂;搭配固定作息效果最好。中重度失智者可能對提醒無反應,仍需人從旁協助。</p></div>
+  </section>
+
+  <!-- 家屬遠端關懷 -->
+  <section class="slide" id="s-remote">
+    <span class="pageno">遠端關懷</span>
+    <span class="eyebrow reveal" style="background:#3a6ea5;">FAMILY · REMOTE</span>
+    <h2 class="reveal d1">家屬不在身邊,<span style="color:#2c557f;">也能安心</span></h2>
+    <div class="grp-hero reveal d2" style="background:#3a8a8a;">
+      <span class="e">📹</span>
+      <h3>視訊看得到,雷達顧隱私</h3>
+      <p>子女在外打拼,最掛心獨居長輩。遠端關懷工具讓「人不在,心也安」,但隱私要拿捏。</p>
+    </div>
+    <div class="grp-block basic reveal d3">
+      <span class="bt">📹 視訊鏡頭類</span>
+      <div class="grp-items">
+        <div class="grp-item"><b>居家視訊監視鏡頭</b><span>手機隨時查看、雙向通話,可遠端關心對話。夜視、移動偵測、跌倒警示等功能可選。</span></div>
+        <div class="grp-item"><b>視訊通話裝置</b><span>大按鍵或一鍵接通的視訊機,讓不擅長手機的長輩也能跟家人視訊。</span></div>
+      </div>
+      <div class="grp-note reveal d3" style="margin-top:11px;"><b>注意:</b><p>鏡頭會錄到影像,隱私爭議大——臥室、浴室不宜裝;務必先取得長輩同意,避免變成「監視」傷害信任。</p></div>
+    </div>
+    <div class="grp-block tech reveal d4" style="margin-top:16px;">
+      <span class="bt">📡 雷達 / 感測類</span>
+      <div class="grp-items">
+        <div class="grp-item"><b>毫米波雷達感測</b><span>不拍影像,靠雷達偵測跌倒、離床、呼吸心跳異常,在黑暗與浴室也能運作,隱私顧慮低。</span></div>
+        <div class="grp-item"><b>生理 / 活動感測</b><span>偵測長輩活動量、睡眠、生理數據,異常即推播給家人,化被動為主動關懷。</span></div>
+        <div class="grp-item"><b>智慧門磁 / 用水用電感測</b><span>從開門、用水用電的規律判斷生活是否正常,長時間無活動就警示。</span></div>
+      </div>
+    </div>
+    <div class="grp-note reveal d4"><b>趨勢:</b><p>愈來愈多家庭從「視訊鏡頭」轉向「雷達感測」——一樣能掌握安全,卻不必被鏡頭盯著,更能兼顧長輩尊嚴與隱私。</p></div>
+  </section>
+
+  <!-- 輔具挑選原則 -->
+  <section class="slide" id="s-principle">
+    <span class="pageno">挑選原則</span>
+    <span class="eyebrow reveal">CORE PRINCIPLE</span>
+    <h2 class="reveal d1">選輔具,<span class="accent">看「功能」不看「病名」</span></h2>
+    <div class="card a reveal d2" style="margin-bottom:16px;">
+      <h3>❌ 別這樣想:照病名配輔具</h3>
+      <p>「中風就配四腳拐」「失智就裝定位」——同樣是中風,有人能自己走、有人全癱;病名一樣,<b>功能天差地遠</b>。照病名配,常常配錯。</p>
+    </div>
+    <div class="card t reveal d3">
+      <h3>✅ 要這樣想:照「能做到什麼」配</h3>
+      <p>看他的<b>實際功能</b>:能不能站、握力多少、平衡如何、認知清不清楚、家裡空間多大。功能決定輔具,病名只是參考。</p>
+    </div>
+    <p class="note reveal d3">例:同樣「下肢無力」,握力好、空間夠的人適合助行器;握力差、認知退化的人,助行器反而危險,可能要用輪椅。關鍵是<b>人的功能</b>,不是診斷書上的病名。</p>
+  </section>
+
+  <!-- 輔具挑選原則:其他重點 -->
+  <section class="slide" style="background:var(--paper2);" id="s-principle2">
+    <span class="pageno">挑選原則</span>
+    <span class="eyebrow reveal">5 MORE KEYS</span>
+    <h2 class="reveal d1">挑對輔具,<span class="accent-t">還要看這 5 點</span></h2>
+    <div style="display:flex;flex-direction:column;gap:12px;max-width:620px;margin-top:6px;">
+      <div class="info-row reveal d2" style="border-left-color:var(--teal);"><span class="ic">📏</span><div><b>合身合用 Fit</b><span style="font-weight:600;color:#5c5040;">高度、座寬、握把都要量身;不合的輔具不只難用,還會造成新的傷害(壓瘡、肩痛)。</span></div></div>
+      <div class="info-row reveal d2" style="border-left-color:var(--teal);"><span class="ic">🌱</span><div><b>促進而非取代 Enable</b><span style="font-weight:600;color:#5c5040;">輔具是幫他「做得到」,不是幫他「不用做」。保留長輩還能做的部分,才不會越扶越退化。</span></div></div>
+      <div class="info-row reveal d3" style="border-left-color:var(--teal);"><span class="ic">🏠</span><div><b>配合環境 Context</b><span style="font-weight:600;color:#5c5040;">家裡門寬、有沒有電梯、地面材質,都影響選擇。輔具要能真的在他的生活空間裡用。</span></div></div>
+      <div class="info-row reveal d4" style="border-left-color:var(--teal);"><span class="ic">❤️</span><div><b>意願與尊嚴 Dignity</b><span style="font-weight:600;color:#5c5040;">再好的輔具,長輩不願意用就是零。外型、面子、自主感都要顧,接受度才是成敗關鍵。</span></div></div>
+      <div class="info-row reveal d5" style="border-left-color:var(--teal);"><span class="ic">🔄</span><div><b>隨體況調整 Review</b><span style="font-weight:600;color:#5c5040;">功能會變,輔具也要跟著換。定期複評,別讓三年前的輔具綁住現在的他。</span></div></div>
+    </div>
+  </section>
+
+  <!-- 研究實證 -->
+  <section class="slide" style="background:var(--paper2);" id="s-evidence">
+    <span class="pageno">研究實證</span>
+    <span class="eyebrow reveal">THE EVIDENCE</span>
+    <h2 class="reveal d1">數字會說話:<span class="accent-r">為什麼要防跌?</span></h2>
+    <div style="display:flex;flex-direction:column;gap:14px;max-width:620px;margin-top:6px;">
+      <div class="info-row reveal d2" style="border-left-color:var(--red);">
+        <span class="ic">📊</span><div><b>每 6 位長者就有 1 位跌倒</b>
+        <span style="font-weight:600;color:#5c5040;">國健署調查,65 歲以上長者一年內跌倒比例約 15.5%(每 6 人有 1 人)。</span></div></div>
+      <div class="info-row reveal d3" style="border-left-color:var(--red);">
+        <span class="ic">🏠</span><div><b>室內跌傷前三名:臥室、客廳、浴室</b>
+        <span style="font-weight:600;color:#5c5040;">最常跌倒的地方就是最熟悉的家——這正是居家無障礙改善的施力點。</span></div></div>
+      <div class="info-row reveal d4" style="border-left-color:var(--teal);">
+        <span class="ic">🦯</span><div><b>正確使用輔具能降低跌倒風險</b>
+        <span style="font-weight:600;color:#5c5040;">助行器可承受較高體重支撐、手杖約可承受體重 20–30%,選對、用對是關鍵。</span></div></div>
+      <div class="info-row reveal d5" style="border-left-color:var(--teal);">
+        <span class="ic">💪</span><div><b>環境 × 運動 × 用藥安全,三管齊下</b>
+        <span style="font-weight:600;color:#5c5040;">國健署強調:防跌不能只靠單一招,規律運動、環境改善、用藥檢視缺一不可。</span></div></div>
+    </div>
+    <p class="note reveal d5">資料來源:衛福部國民健康署「國民健康訪問調查」、長者防跌妙招手冊;康健雜誌輔具專題。跌倒成因多重,輔具僅為其一,仍須搭配肌力訓練與用藥評估。</p>
+  </section>
+
+  <!-- 細部輔具應用 -->
+  <section class="slide" id="s-detail">
+    <span class="pageno">細部應用</span>
+    <span class="eyebrow reveal">CHOOSE RIGHT</span>
+    <h2 class="reveal d1">同一類輔具,<span class="accent">怎麼挑才對?</span></h2>
+    <p class="lead reveal d2" style="margin-bottom:18px;">「有輔具」不等於「對的輔具」。以行動輔具為例:</p>
+    <div class="life-list">
+      <div class="life reveal d2">
+        <div class="lh"><span class="e">🦯</span><b>手杖 / 拐杖</b></div>
+        <div class="lb">
+          <div class="seg u"><span class="lbl">適用</span><p>輕度不穩、單側無力,僅需少量支撐(約承受體重 20–30%)。</p></div>
+          <div class="seg e"><span class="lbl">挑選</span><p>非越輕越好——中風或平衡差者用<b>稍有重量</b>的反而穩;把手要合手,單拐建議加腕帶防滑落。</p></div>
+        </div>
+      </div>
+      <div class="life reveal d3">
+        <div class="lh"><span class="e">🚶</span><b>助行器</b></div>
+        <div class="lb">
+          <div class="seg u"><span class="lbl">適用</span><p>需要較大支撐、雙手可施力者;比手杖更穩,但需較大空間。</p></div>
+          <div class="seg e"><span class="lbl">挑選</span><p>四腳固定式最穩但要抬;帶輪型省力但需會控煞車。依長輩臂力與認知選,高度調到手腕自然下垂處。</p></div>
+        </div>
+      </div>
+      <div class="life reveal d4">
+        <div class="lh"><span class="e">♿</span><b>輪椅 / 代步車</b></div>
+        <div class="lb">
+          <div class="seg u"><span class="lbl">適用</span><p>長距離移動或下肢無法久站者;代步車適合戶外、上肢仍靈活者。</p></div>
+          <div class="seg e"><span class="lbl">挑選</span><p>座寬座深要量身,太寬坐姿歪斜易壓瘡;能自推者選後輪大款,長期久坐務必配減壓座墊。</p></div>
+        </div>
+      </div>
+    </div>
+    <p class="note reveal d4">提醒:量身與高度設定建議由輔具評估人員協助,自行購買常見「買了不合用」而閒置。登山杖等美觀替代品也可提升長輩使用意願,減少心理抗拒。</p>
+  </section>
+
+  <!-- 常見迷思 -->
+  <section class="slide" style="background:var(--paper2);" id="s-myth">
+    <span class="pageno">破除迷思</span>
+    <span class="eyebrow reveal" style="background:var(--red);">MYTH vs FACT</span>
+    <h2 class="reveal d1">這些<span class="accent-r">迷思</span>,你中了嗎?</h2>
+    <div class="myth-list">
+      <div class="myth reveal d2">
+        <div class="m-x">迷思 ✕</div><p class="m-q">「用輔具代表退化、很丟臉,能不用就不用。」</p>
+        <div class="m-o">事實 ✓</div><p class="m-a">輔具是延長獨立、預防跌倒的工具,越早用越能保住現有功能;硬撐反而更快失能。</p>
+      </div>
+      <div class="myth reveal d3">
+        <div class="m-x">迷思 ✕</div><p class="m-q">「全部幫長輩做好做滿,才是孝順、才是好照顧。」</p>
+        <div class="m-a-pre"></div><div class="m-o">事實 ✓</div><p class="m-a">過度代勞會加速能力退化。自立支援的核心是「做不到的才幫」,把能做的留給他自己做。</p>
+      </div>
+      <div class="myth reveal d4">
+        <div class="m-x">迷思 ✕</div><p class="m-q">「智慧科技輔具越貴、功能越多就越好。」</p>
+        <div class="m-o">事實 ✓</div><p class="m-a">適配才是重點。功能用不到形同浪費,操作太複雜長輩不會用反而閒置,先看實際需求。</p>
+      </div>
+      <div class="myth reveal d5">
+        <div class="m-x">迷思 ✕</div><p class="m-q">「裝了監測科技,就不用人去看了。」</p>
+        <div class="m-o">事實 ✓</div><p class="m-a">科技是輔助、不是取代。它幫忙「示警」,真正的照顧與陪伴仍需要人;也別忽略隱私與誤報。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 第二段:科技輔具四要件 -->
+  <section class="slide" style="background:var(--paper2);" id="s-tech">
+    <span class="pageno">第二段</span>
+    <span class="eyebrow reveal">CHAPTER 2</span>
+    <h2 class="reveal d1">什麼才算<span class="accent">「智慧」</span>科技輔具?</h2>
+    <p class="lead reveal d2" style="margin-bottom:22px;">不是插電就叫智慧。長照 3.0 新制認定,須同時具備這四個功能:</p>
+    <div style="display:flex;flex-direction:column;gap:12px;max-width:640px;">
+      <div class="info-row reveal d2" style="border-left-color:var(--teal);"><span class="ic">📡</span><div><b>感測 SENSING</b><span>偵測長輩的動作、生理或環境變化</span></div></div>
+      <div class="info-row reveal d3" style="border-left-color:var(--teal);"><span class="ic">💾</span><div><b>數據紀錄 RECORDING</b><span>把偵測到的資訊持續記錄下來</span></div></div>
+      <div class="info-row reveal d4" style="border-left-color:var(--teal);"><span class="ic">📶</span><div><b>傳輸 TRANSMISSION</b><span>將資料即時傳給照顧者或系統</span></div></div>
+      <div class="info-row reveal d5" style="border-left-color:var(--teal);"><span class="ic">🔁</span><div><b>回饋分析 FEEDBACK</b><span>分析後給出警示或建議,形成照顧依據</span></div></div>
+    </div>
+    <p class="note reveal d5">資料來源:衛福部長照司,長照3.0「全租賃智慧科技輔具」給付說明(2026/2)。目前「智慧科技」尚無統一操作型定義,各縣市輔具中心認定可能不一,評估時建議先與當地輔具中心確認。</p>
+  </section>
+
+  <!-- 品項① -->
+  <section class="slide" id="s-item1">
+    <span class="pageno">品項 ①</span>
+    <span class="eyebrow reveal">安全看視類</span>
+    <div class="spec reveal d1">
+      <div class="head"><span class="e">🛏️</span><div><h3>離床偵測 / 安全看視設備</h3><span class="tag">長照3.0 五大類之一</span></div></div>
+      <dl>
+        <dt>幫助</dt><dd>偵測離床、跌倒、浴廁停留過久,即時通報照顧者。</dd>
+        <dt>技術</dt><dd>床墊壓力感知墊、毫米波雷達、3D深度鏡頭。</dd>
+        <dt>優點</dt><dd><span class="good">非接觸、不需穿戴;毫米波在黑暗/蒸氣/浴室仍可運作,且不錄影、較顧及隱私。</span></dd>
+        <dt>缺點</dt><dd><span class="bad">影像式在光線不足會失準;安裝位置與靈敏度需專業校調,易有誤報。</span></dd>
+        <dt>適用</dt><dd>夜間易跌、失智遊走、獨居或夜間照顧人力不足的長輩。</dd>
+      </dl>
+    </div>
+  </section>
+
+  <!-- 品項② -->
+  <section class="slide" style="background:var(--paper2);" id="s-item2">
+    <span class="pageno">品項 ②</span>
+    <span class="eyebrow reveal">移位 / 移動類</span>
+    <div class="spec reveal d1">
+      <div class="head"><span class="e">🏗️</span><div><h3>電動移位機 / 智慧移位輔具</h3><span class="tag">長照3.0 五大類之一</span></div></div>
+      <dl>
+        <dt>幫助</dt><dd>協助臥床者在床、輪椅、馬桶間轉移,大幅降低照顧者腰背傷害。</dd>
+        <dt>技術</dt><dd>電動吊掛、站立式移位、附載重感測與紀錄。</dd>
+        <dt>優點</dt><dd><span class="good">符合零抬舉(zero-lift)原則,保護照顧者也保護長輩;租賃可隨體況換機。</span></dd>
+        <dt>缺點</dt><dd><span class="bad">需要操作訓練與一定空間;不熟練反而增加風險,長輩初期可能抗拒。</span></dd>
+        <dt>適用</dt><dd>中重度失能、完全無法自行起身、照顧者本身有腰傷風險的家庭。</dd>
+      </dl>
+    </div>
+  </section>
+
+  <!-- 品項③④ -->
+  <section class="slide" id="s-item3">
+    <span class="pageno">品項 ③④</span>
+    <span class="eyebrow reveal">沐浴排泄・居家照顧床</span>
+    <div class="spec reveal d1">
+      <div class="head"><span class="e">🚿</span><div><h3>智慧沐浴排泄 / 居家照顧床</h3><span class="tag">長照3.0 五大類之二</span></div></div>
+      <dl>
+        <dt>幫助</dt><dd>智慧馬桶/感測尿濕通報、可調高度與翻身的電動照顧床,減少壓瘡與如廁失能困擾。</dd>
+        <dt>優點</dt><dd><span class="good">維護長輩如廁尊嚴;自動翻身、離床警示減輕夜間照顧負擔。</span></dd>
+        <dt>缺點</dt><dd><span class="bad">單價高(故新制以租賃為主);需固定電源與保養,空間配置要先評估。</span></dd>
+        <dt>適用</dt><dd>長期臥床、有壓瘡風險、失禁或夜間如廁頻繁的長輩。</dd>
+      </dl>
+    </div>
+  </section>
+
+  <!-- 補助新制 -->
+  <section class="slide" style="background:var(--paper2);" id="s-subsidy">
+    <span class="pageno">補助新制</span>
+    <span class="eyebrow reveal" style="background:var(--amber-deep);">2026/7/1 上路</span>
+    <h2 class="reveal d1">補助怎麼算?<span class="accent">二擇一</span></h2>
+    <div class="subsidy reveal d2">
+      <div>傳統輔具組 <span class="big">3年 / 4萬</span></div>
+      <div style="margin-top:14px;">智慧科技組 <span class="big" style="color:var(--teal-deep);">3年 / 6萬</span></div>
+      <ul>
+        <li>智慧組 6 萬是<b>一整包</b>:智慧輔具租賃 <b>4 萬</b> + 居家無障礙改善 <b>2 萬</b>。</li>
+        <li>智慧輔具採<b>全租賃</b>,參考日本制度,可隨體況更換設備。</li>
+        <li>兩組<b>二擇一,同一 3 年週期內不得更換</b>,需評估後審慎建議。</li>
+        <li>選傳統組者,原有每 3 年 4 萬補助權益不受影響。</li>
+      </ul>
+    </div>
+    <p class="note reveal d3">資料來源:衛福部《長期照顧服務申請及給付辦法》修正(自115/7/1施行)、聯合新聞網(2026/2/6)。適用長照需要等級第2–8級,須先撥 1966 由照管專員評估。<b>若已在 7/1 前使用傳統組,能否於新制上路後轉換為智慧組,各縣市認定可能不同,請逕洽 1966 或當地輔具中心確認個案週期計算。</b></p>
+  </section>
+
+  <!-- 流程 -->
+  <section class="slide" id="s-flow">
+    <span class="pageno">申請流程</span>
+    <span class="eyebrow reveal">HOW TO APPLY</span>
+    <h2 class="reveal d1">五步驟,跑完補助</h2>
+    <div class="units">
+      <div class="unit reveal d2"><div class="num">1</div><div class="body"><h3>撥 1966 申請</h3><p>長照服務專線,提出失能評估申請。</p></div></div>
+      <div class="unit reveal d2"><div class="num">2</div><div class="body"><h3>CMS 失能等級評估</h3><p>照管專員到宅做 ADL/IADL、認知、環境評估,核定 2–8 級。</p></div></div>
+      <div class="unit reveal d3"><div class="num">3</div><div class="body"><h3>輔具評估報告書</h3><p>由輔具中心/甲類人員評估所需項目(務必先評估再購置)。</p></div></div>
+      <div class="unit reveal d4"><div class="num">4</div><div class="body"><h3>核定後施作 / 租賃</h3><p>經核定才購置或施工,須於 6 個月內完成。</p></div></div>
+      <div class="unit reveal d5"><div class="num">5</div><div class="body"><h3>定期複評</h3><p>個管每 6 個月、照專每年複評,依體況調整。</p></div></div>
+    </div>
+  </section>
+
+  <!-- 住宿型機構補助 -->
+  <section class="slide" id="s-institution">
+    <span class="pageno">住宿機構</span>
+    <span class="eyebrow reveal">RESIDENTIAL CARE</span>
+    <h2 class="reveal d1">住機構的長輩,<span class="accent">補助怎麼算?</span></h2>
+    <p class="lead reveal d2" style="margin-bottom:20px;">這裡常被搞混:<b>居家</b>與<b>住宿機構</b>走的是<b>兩套不同制度</b>。</p>
+    <div class="card t reveal d2" style="margin-bottom:14px;">
+      <h3>🏠 住在家裡</h3>
+      <p>走長照給付的「輔具及居家無障礙改善」——傳統 4 萬 / 智慧 6 萬二擇一,智慧科技輔具補助是<b>給居家環境</b>用的。</p>
+    </div>
+    <div class="card a reveal d3">
+      <h3>🏥 住在住宿型機構</h3>
+      <p>個人走的是「<b>住宿式服務機構使用者補助方案</b>」:經評估長照 <b>4 級以上</b>、當年度入住<b>滿 180 天</b>,每人<b>每年最高 12 萬元、不排富</b>。</p>
+    </div>
+    <p class="note reveal d3">資料來源:衛福部「住宿式服務機構使用者補助方案」(自112年起調增至每年12萬、取消排富)。適用入住一般/精神護理之家、老福機構(安養床除外)、身障福利機構、榮民之家等。</p>
+  </section>
+
+  <!-- 住宿機構導入科技 -->
+  <section class="slide" style="background:var(--paper2);" id="s-institution2">
+    <span class="pageno">機構科技</span>
+    <span class="eyebrow reveal">TECH IN INSTITUTIONS</span>
+    <h2 class="reveal d1">機構導入科技,<span class="accent-t">是「獎勵」不是「個人申請」</span></h2>
+    <div style="display:flex;flex-direction:column;gap:13px;max-width:620px;margin-top:6px;">
+      <div class="info-row reveal d2" style="border-left-color:var(--teal);"><span class="ic">🎁</span><div><b>機構端:政府獎勵導入</b><span style="font-weight:600;color:#5c5040;">長照3.0 鼓勵日照中心與住宿機構導入智慧照顧科技,屬機構層級的獎助與品質提升,非住民個人逐項申請。</span></div></div>
+      <div class="info-row reveal d3" style="border-left-color:var(--teal);"><span class="ic">🛏️</span><div><b>常見導入:離床、生理監測、移位</b><span style="font-weight:600;color:#5c5040;">機構多導入離床偵測、生理感測、移位輔具,減輕夜班人力、降低跌倒與職業傷害。</span></div></div>
+      <div class="info-row reveal d4" style="border-left-color:var(--amber);"><span class="ic">⚠️</span><div><b>關鍵:智慧科技輔具「全租賃」補助限居家</b><span style="font-weight:600;color:#5c5040;">那筆「3年6萬全租賃智慧輔具」是給<b>居家</b>失能者;住機構者不另以個人身分重複請領同一筆。</span></div></div>
+      <div class="info-row reveal d5" style="border-left-color:var(--teal);"><span class="ic">📚</span><div><b>第一線要會操作與排障</b><span style="font-weight:600;color:#5c5040;">專家提醒:導入後,照服員與護理人員需具備基本操作與故障排除能力,教育訓練不可少。</span></div></div>
+    </div>
+    <p class="note reveal d5">資料來源:長照3.0計畫核定本、Ankecare 專欄(2025/11)。住宿機構科技導入細則仍在發展,實際獎助方式請以衛福部與各縣市公告為準。</p>
+  </section>
+
+  <!-- 注意事項 -->
+  <section class="slide" style="background:var(--paper2);" id="s-warn">
+    <span class="pageno">注意事項</span>
+    <span class="eyebrow reveal" style="background:var(--red);">PITFALLS</span>
+    <h2 class="reveal d1">這些<span class="accent-r">最容易踩雷</span></h2>
+    <div class="warn reveal d2">
+      <ul>
+        <li><span class="n">①</span><div><b>先買就拿不到補助。</b>務必「先評估、後核定、再購置」,自行先買多半無法補。</div></li>
+        <li><span class="n">②</span><div><b>認明特約廠商。</b>非特約店家購買可能不予補助,先向輔具中心確認名單。</div></li>
+        <li><span class="n">③</span><div><b>最低使用年限。</b>購置項目有年限(如馬桶增高器3年),未滿不得重複申請同項目。</div></li>
+        <li><span class="n">④</span><div><b>身障與長照不重複。</b>同項目領過身障補助、未達年限者不得再領。</div></li>
+        <li><span class="n">⑤</span><div><b>智慧≠越貴越好。</b>以長輩實際需求與操作能力為準,避免誤報與閒置。</div></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 廠商 -->
+  <section class="slide" id="s-vendor">
+    <span class="pageno">廠商認識</span>
+    <span class="eyebrow reveal">VENDOR LANDSCAPE</span>
+    <h2 class="reveal d1">市場上有哪些<span class="accent-t">類型業者?</span></h2>
+    <p class="lead reveal d2" style="margin-bottom:20px;">以下為市場「類型」認識,非補助推薦名單——特約資格仍以各縣市輔具中心為準。</p>
+    <div class="vendor">
+      <div class="row reveal d2"><b>科技廠跨入照護</b><span>如技嘉(智慧跌倒偵測)等,多走機構/影像與雷達感測方案。</span></div>
+      <div class="row reveal d3"><b>本土智慧照護新創</b><span>如輔人科技(床下感知墊)、Fusion 智匯網(毫米波離床偵測)等,主打非接觸與隱私。</span></div>
+      <div class="row reveal d4"><b>復能科技方案商</b><span>如 LTPA 等互動式認知/肌力訓練系統,常見於日照與復能機構。</span></div>
+      <div class="row reveal d5"><b>傳統輔具通路</b><span>耆妙屋、樂齡輔具行等,多為長照特約、可協助補助諮詢與核銷。</span></div>
+    </div>
+    <p class="note reveal d5">業者名稱僅供認識市場樣貌,不代表本課程或新竹市長照中心之推薦或背書。請以衛福部、各縣市輔具資源中心公告之特約廠商與評估結果為準。</p>
+  </section>
+
+  <!-- 復能型日照 -->
+  <section class="slide" style="background:var(--paper2);" id="s-recover">
+    <span class="pageno">第三段</span>
+    <span class="eyebrow reveal">CHAPTER 3</span>
+    <h2 class="reveal d1">復能型日照的<span class="accent-t">特色</span></h2>
+    <p class="lead reveal d2" style="margin-bottom:22px;">不是「幫他做」,而是「陪他重新做得到」——這就是復能的核心。</p>
+    <div class="pillars">
+      <div class="pillar reveal d2"><b>自立支援</b><br>以長輩能力為主角,鼓勵自己完成日常,而非全程代勞。</div>
+      <div class="pillar reveal d3"><b>目標導向訓練</b><br>從「想自己走去廁所」這類願望,設計有意義的復能活動。</div>
+      <div class="pillar reveal d4"><b>科技輔助評估</b><br>用感測與數據記錄進步,讓復能成果看得見、有依據,並符合科技補助方向。</div>
+    </div>
+  </section>
+
+  <!-- AI 應用觀點 1:三個面向 -->
+  <section class="slide" id="s-ai">
+    <span class="pageno">AI 應用</span>
+    <span class="eyebrow reveal" style="background:#3a6ea5;">AI AT WORK</span>
+    <h2 class="reveal d1">AI,怎麼<span style="color:#2c557f;">幫到你?</span></h2>
+    <p class="lead reveal d2" style="margin-bottom:18px;">不必怕被取代。把 AI 當成「幫手」,從三個層面切入:</p>
+    <div class="trend">
+      <div class="trend-row reveal d2"><span class="e">🧑‍💼</span><div><b>對「自己的工作」</b><span>讓 AI 處理重複的文書:整理紀錄、寫衛教稿、產出課程簡報、翻譯與摘要。把省下的時間,留給需要判斷與溫度的事。</span></div></div>
+      <div class="trend-row reveal d3"><span class="e">🤝</span><div><b>對「個案服務」</b><span>輔助彙整個案資料、提供照顧計畫的參考組合、查詢補助與資源。但最終決策仍由你依專業判斷與實地訪視確認——AI 給建議,不給結論。</span></div></div>
+      <div class="trend-row reveal d4"><span class="e">🦾</span><div><b>對「輔具搭配」</b><span>AI 已內建在輔具裡:助聽器分析環境、智慧義膝感測步態、報讀器辨識文字、定位器判斷異常。懂 AI 的脈絡,才會搭、會教長輩用。</span></div></div>
+    </div>
+    <p class="note reveal d4">一句話:<b>AI 處理「資料與重複」,你專注「判斷與關係」。</b>兩者分工,服務品質才會提升。</p>
+  </section>
+
+  <!-- AI 應用觀點 2:原則與界線 -->
+  <section class="slide" style="background:var(--paper2);" id="s-ai2">
+    <span class="pageno">AI 界線</span>
+    <span class="eyebrow reveal" style="background:#3a6ea5;">USE IT WISELY</span>
+    <h2 class="reveal d1">用 AI,<span style="color:#2c557f;">守住三條線</span></h2>
+    <div style="display:flex;flex-direction:column;gap:13px;max-width:620px;margin-top:6px;">
+      <div class="info-row reveal d2" style="border-left-color:#3a6ea5;"><span class="ic">✅</span><div><b>核實再用</b><span style="font-weight:600;color:#5c5040;">AI 會講錯(尤其補助數字、法規、醫療)。涉及個案權益的資訊,一定回到官方與專業確認。</span></div></div>
+      <div class="info-row reveal d3" style="border-left-color:#3a6ea5;"><span class="ic">🔒</span><div><b>保護隱私</b><span style="font-weight:600;color:#5c5040;">別把個案姓名、身分證、病歷等可識別資料貼進公開 AI 工具。去識別化或用機構核可的系統。</span></div></div>
+      <div class="info-row reveal d4" style="border-left-color:#3a6ea5;"><span class="ic">❤️</span><div><b>人是主角</b><span style="font-weight:600;color:#5c5040;">AI 取代不了陪伴、同理與專業判斷。它讓你更有餘裕做「只有人能做的事」,而不是把人變多餘。</span></div></div>
+    </div>
+    <div class="grp-note reveal d4" style="margin-top:16px;"><b>小練習:</b><p>回去用「問問 Gemini」整理一份你最近的衛教主題,看它幫你省下多少時間——但記得,送出前先用你的專業把關。</p></div>
+  </section>
+
+  <!-- LLM vs Agent 是什麼 -->
+  <section class="slide" id="s-llm">
+    <span class="pageno">AI 進階</span>
+    <span class="eyebrow reveal" style="background:#3a6ea5;">LLM vs AGENT</span>
+    <h2 class="reveal d1">兩種 AI,<span style="color:#2c557f;">差在哪?</span></h2>
+    <p class="lead reveal d2" style="margin-bottom:18px;">你常聽到的 ChatGPT、Gemini、Claude 是「大型語言模型 (LLM)」。而「AI Agent」又更進一步。</p>
+    <div class="vs-wrap">
+      <div class="vs-card llm reveal d2">
+        <div class="vh"><span class="e">💬</span><div><b>大型語言模型 LLM</b><span>你問,它答</span></div></div>
+        <div class="vb">
+          <p>像一位無所不知的對話夥伴。你打字或說話問它,它立刻回答、寫文章、翻譯、解釋。<b>一問一答,動手的還是你。</b></p>
+          <div class="ex2">例:「幫我把這段衛教改寫成長輩看得懂的話。」→ 它給你改寫好的文字。</div>
+        </div>
+      </div>
+      <div class="vs-card agent reveal d3">
+        <div class="vh"><span class="e">🤖</span><div><b>AI Agent 代理</b><span>你交代,它自己跑完</span></div></div>
+        <div class="vb">
+          <p>像一位會自己做事的助理。你給一個目標,它能<b>自己拆解步驟、查資料、操作、產出結果</b>,不用你一步步盯。</p>
+          <div class="ex2">例:「幫我查這三家輔具廠商、比較價格、整理成表格寄給我。」→ 它自己一步步完成。</div>
+        </div>
+      </div>
+    </div>
+    <p class="note reveal d3">簡單記:<b>LLM 是「會聊天的大腦」,Agent 是「會做事的手腳」。</b>Agent 通常以 LLM 為大腦,再加上工具與自動化能力。</p>
+  </section>
+
+  <!-- 用設計框架看 LLM/Agent -->
+  <section class="slide" style="background:var(--paper2);" id="s-llm2">
+    <span class="pageno">設計視角</span>
+    <span class="eyebrow reveal" style="background:#3a6ea5;">DESIGN LENS</span>
+    <h2 class="reveal d1">用今天學的<span style="color:#2c557f;">看 AI</span></h2>
+    <p class="lead reveal d2" style="margin-bottom:18px;">還記得開頭的「通用設計 × 人因設計」嗎?它一樣能用來理解 AI 工具。</p>
+    <div class="duo">
+      <div class="card t reveal d2"><h3>🌍 通用設計：一個 AI,人人能用</h3>
+        <p>LLM 最像通用設計——<b>不分年齡、專業、語言,同一個對話框人人都能用</b>。不必會寫程式,用講的、用問的就行;支援上百種語言,長輩、專業人員、孩子都能上手。這就是「為所有人而設計」。</p></div>
+      <div class="card a reveal d3"><h3>🧍 人因設計：讓 AI 配合你</h3>
+        <p>透過<b>自訂指令、記憶、個人化設定</b>,讓 AI 記住你的角色、習慣與常用詞;Agent 更能依你的工作流程自動跑任務。從「一體適用」走向「為你量身」——這正是人因設計「讓工具遷就人」。</p></div>
+    </div>
+    <p class="note reveal d3">同一個道理:好的 AI 先做到「人人可用」(通用),再讓你「調成順手」(人因)。和輔具完全一樣。</p>
+  </section>
+
+  <!-- 三大工具怎麼用減負擔 -->
+  <section class="slide" id="s-llm3">
+    <span class="pageno">實際應用</span>
+    <span class="eyebrow reveal" style="background:#3a6ea5;">PUT IT TO WORK</span>
+    <h2 class="reveal d1">三大工具,<span style="color:#2c557f;">怎麼減輕負擔?</span></h2>
+    <p class="lead reveal d2" style="margin-bottom:16px;">ChatGPT、Gemini、Claude 用起來大同小異,先挑一個順手的開始就好。三個生活情境:</p>
+    <div style="display:flex;flex-direction:column;gap:13px;">
+      <div class="tool-card reveal d2">
+        <div class="th"><span class="e">🧑‍💼</span><b>工作減負</b><span class="tg">寫紀錄・衛教・課程</span></div>
+        <p>把口述紀錄整理成通順文字、把艱深衛教改寫成長輩聽得懂的話、產出活動企劃與課程大綱、翻譯與摘要長文件。原本一小時的文書,可能十分鐘搞定。</p>
+      </div>
+      <div class="tool-card reveal d3">
+        <div class="th"><span class="e">🤝</span><b>照顧減負</b><span class="tg">查詢・規劃・溝通</span></div>
+        <p>查補助與資源該怎麼申請、把照顧任務排成每日清單、模擬「怎麼跟失智長輩溝通」的對話練習、把醫師說的專業術語翻成白話給家屬。<b>建議仍需專業與官方核實。</b></p>
+      </div>
+      <div class="tool-card reveal d4">
+        <div class="th"><span class="e">🏡</span><b>生活減負</b><span class="tg">日常・學習・陪伴</span></div>
+        <p>規劃三餐與採買清單、安排旅遊行程、解釋帳單或文件、當學習新事物的家教、陪你練習一段不知道怎麼開口的對話。讓生活裡的「卡關」有人隨時可問。</p>
+      </div>
+    </div>
+    <div class="grp-note reveal d4" style="margin-top:14px;"><b>上手心法:</b><p>把 AI 當「很有耐心的同事」——說清楚你是誰、要做什麼、給誰看;不滿意就請它再改。問得越具體,幫得越到位。記得守住前面講的「AI 三條線」。</p></div>
+  </section>
+
+  <!-- 結尾 -->
+  <section class="slide closing" id="s-end">
+    <div class="closing-frame">
+      <span class="wand">🪄</span>
+      <p class="quote">輔具的終點,<br>不是科技,<br>而是<em>一個人的尊嚴</em>。</p>
+      <div class="sign">鍾孟修　職能治療師<small>新竹市長照中心・積分課</small></div>
+      <a class="back" href="#toc">↑ 回到目錄</a>
+    </div>
+  </section>
+
+</div>
+<script>
+  const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in');});},{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+  function pick(el){
+    document.querySelectorAll('#s-ice2 .ice-opt').forEach(o=>o.classList.remove('picked'));
+    el.classList.add('picked');
+    const ans=document.getElementById('poll-ans');
+    ans.style.opacity='1';ans.style.fontWeight='700';ans.style.color='#b8472f';
+    ans.innerHTML='💡 答案:<b>臥室</b>最多,其次客廳、浴室!(國健署調查)——最熟悉的家,反而最容易跌。';
+  }
+  const bar=document.getElementById('progress');
+  addEventListener('scroll',()=>{const h=document.documentElement;bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';},{passive:true});
+
+  // 翻頁:找出目前最接近視窗中央的slide,跳上/下一頁
+  const slides=[...document.querySelectorAll('.slide')];
+  function currentIndex(){
+    const mid=scrollY+innerHeight/2;
+    let best=0,bd=Infinity;
+    slides.forEach((s,i)=>{const c=s.offsetTop+s.offsetHeight/2;const d=Math.abs(c-mid);if(d<bd){bd=d;best=i;}});
+    return best;
+  }
+  function go(dir){
+    const i=currentIndex();
+    const t=Math.max(0,Math.min(slides.length-1,i+dir));
+    slides[t].scrollIntoView({behavior:'smooth'});
+  }
+  // 電腦鍵盤:← → ↑ ↓ PageUp/Down 翻頁;空白鍵下一頁
+  addEventListener('keydown',(e)=>{
+    if(['ArrowRight','ArrowDown','PageDown',' '].includes(e.key)){e.preventDefault();go(1);}
+    else if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){e.preventDefault();go(-1);}
+    else if(e.key==='Home'){slides[0].scrollIntoView({behavior:'smooth'});}
+    else if(e.key==='End'){slides[slides.length-1].scrollIntoView({behavior:'smooth'});}
+  });
+  // 桌面:滾輪(垂直或橫向)以一張卡為單位翻頁;手機:維持原生捲動
+  let wlock=false;
+  const isDesktop=()=>matchMedia('(min-width:768px)').matches;
+  addEventListener('wheel',(e)=>{
+    if(isDesktop()){
+      // 桌面:任一方向滾輪都翻頁
+      const delta = Math.abs(e.deltaX)>Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+      if(Math.abs(delta)<8) return;
+      e.preventDefault();
+      if(wlock) return; wlock=true;
+      go(delta>0?1:-1);
+      setTimeout(()=>wlock=false,700);
+    } else {
+      // 手機:只攔截明顯的橫向滑動翻頁,直向交給原生捲動
+      if(Math.abs(e.deltaX)>Math.abs(e.deltaY)&&Math.abs(e.deltaX)>30){
+        e.preventDefault();
+        if(wlock)return;wlock=true;
+        go(e.deltaX>0?1:-1);
+        setTimeout(()=>wlock=false,650);
+      }
+    }
+  },{passive:false});
+
+  // 手機:觸控左右滑動翻頁(直向滑動仍捲動)
+  let tsx=0,tsy=0;
+  addEventListener('touchstart',(e)=>{if(e.touches.length===1){tsx=e.touches[0].clientX;tsy=e.touches[0].clientY;}},{passive:true});
+  addEventListener('touchend',(e)=>{
+    if(isDesktop())return;
+    const dx=e.changedTouches[0].clientX-tsx, dy=e.changedTouches[0].clientY-tsy;
+    if(Math.abs(dx)>60 && Math.abs(dx)>Math.abs(dy)*1.5){ go(dx<0?1:-1); }
+  },{passive:true});
+</script>
+</body>
+</html>
